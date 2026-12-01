@@ -22,7 +22,7 @@ struct Config {
     bool partnerTeleport = true;  // the partners may use /tp and /tphere
     bool sharedLife = false;      // a partner's death fails the host's story mission
     uint16_t port = 7788;
-    int maxPlayers = 2;
+    int maxPlayers = 5;
     std::wstring dataDir;    // profiles/, world/
     std::wstring worldFile;  // optional initial world save (passed by the launcher)
     bool newGame = false;    // the host starts a new game: the stored world belongs to an older one

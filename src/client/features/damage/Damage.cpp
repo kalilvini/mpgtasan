@@ -29,14 +29,18 @@
 #include "common/api/protocol/Protocol.h"
 #include "common/lib/log/Log.h"
 #include "common/lib/util/Util.h"
+#include "entities/mission/Mission.h"
 #include "entities/ped/Peds.h"
 #include "entities/player/Players.h"
+#include "entities/session/Flow.h"
 #include "entities/vehicle/Vehicles.h"
 #include "shared/api/net-session/Session.h"
+#include "shared/config/Config.h"
 #include "shared/game/Game.h"
 #include "shared/game/Script.h"
 #include "shared/lib/core/Core.h"
 #include "shared/lib/memory/Memory.h"
+#include "shared/ui/chat/Chat.h"
 
 namespace coop {
 
@@ -53,8 +57,10 @@ constexpr int WEAPON_LAST_MELEE = 15, WEAPON_PISTOL = 22, WEAPON_SNIPERRIFLE = 3
 // receiver's (a u16 of the attacker follows), TARGET_PED_BY_CAR: a car of the sender's game ran it down (a u16 of the car)
 enum : uint8_t {
     TARGET_PED = 1, TARGET_VEHICLE = 2, TARGET_PLAYER = 3, TARGET_PLAYER_BY_PLAYER = 4, KILLED_BY_YOU = 5, GANG_KILL = 6,
-    TARGET_PED_BY_PED = 7, TARGET_PED_BY_CAR = 8
+    TARGET_PED_BY_PED = 7, TARGET_PED_BY_CAR = 8, SYNC_DIFFICULTY = 10
 };
+bool g_partnerDifficulty = true;
+bool DifficultyOn() { return Net().IsHost() ? Cfg().dynamicDifficulty : g_partnerDifficulty; }
 constexpr int CRIME_DAMAGED_PED = 2, CRIME_DAMAGED_COP = 3, CRIME_DAMAGE_CAR = 4, CRIME_DAMAGE_COP_CAR = 5,
               CRIME_KILL_PED_WITH_CAR = 10, CRIME_KILL_COP_PED_WITH_CAR = 11;
 
@@ -172,6 +178,49 @@ int SideHere(CEntity* hitter, int weapon, int dir) {
 using GenerateDamageFn = bool (*)(CPed*, CEntity*, int, int, int, int);
 GenerateDamageFn g_origGenerateDamage = nullptr;
 
+bool OnCoopMission() {
+    return Net().Online() && !Net().Peers().empty() && (Net().IsHost() ? HostReplicating() : HostMissionRecent(0));
+}
+
+bool CarriesAnyPlayer(CVehicle* v) {
+    if (!v) return false;
+    CPlayerPed* me = FindPlayerPed(0);
+    if (v->Driver() && (v->Driver() == me || Players::Instance().FindByPed(v->Driver()))) return true;
+    for (int i = 0; i < v->MaxPassengers() && i < 8; ++i)
+        if (CPed* p = v->Passengers()[i]; p && (p == me || Players::Instance().FindByPed(p))) return true;
+    return false;
+}
+
+// Dynamic co-op mission difficulty scaling based on online player count (2..5):
+//  * Mission enemy peds take reduced damage from players (+50% effective HP per extra player; +25% on headshots)
+//  * Mission enemy vehicles take reduced damage from players (+45% effective HP per extra player)
+//  * Mission NPCs deal increased damage to players (+15% per extra player)
+int ScaleMissionPedDamage(CPed* victim, bool byPlayer, int damage, int piece) {
+    if (damage <= 0 || !victim || !DifficultyOn() || !OnCoopMission()) return damage;
+    int extra = (int)Net().Peers().size();
+    if (extra <= 0) return damage;
+    if (byPlayer && !victim->IsPlayer() && (victim->CreatedBy() == PED_MISSION || victim->CreatedBy() == PED_GAME_MISSION)) {
+        float div = 1.0f + (piece == 9 ? 0.25f : 0.50f) * (float)extra;
+        return std::max(1, (int)std::lround((float)damage / div));
+    }
+    if (!byPlayer && victim == FindPlayerPed(0)) {
+        float mult = 1.0f + 0.15f * (float)extra;
+        return std::max(1, (int)std::lround((float)damage * mult));
+    }
+    return damage;
+}
+
+float ScaleMissionVehicleDamage(CVehicle* v, bool byPlayer, float damage) {
+    if (damage <= 0.0f || !v || !byPlayer || !DifficultyOn() || !OnCoopMission()) return damage;
+    int extra = (int)Net().Peers().size();
+    if (extra <= 0) return damage;
+    if (v->CreatedBy() == 2 /* VEHICLE_CREATED_MISSION */ && !CarriesAnyPlayer(v)) {
+        float div = 1.0f + 0.45f * (float)extra;
+        return std::max(1.0f, damage / div);
+    }
+    return damage;
+}
+
 // CWeapon::GenerateDamageEvent(victim, creator, weapon, damage, bodyPart, direction): every ped damage
 // (bullets, melee, explosions, fire, vehicle hits) goes through it. It tells whether the hit counts (blood, a fight
 // hit): one decided in the other game still does here.
@@ -228,6 +277,7 @@ bool HookGenerateDamageEvent(CPed* victim, CEntity* creator, int weapon, int dam
             }
             return true;
         }
+        damage = ScaleMissionPedDamage(victim, IsLocalPlayerEntity(creator) || fromRemote, damage, piece);
     }
     return g_origGenerateDamage(victim, creator, weapon, damage, piece, dir);
 }
@@ -317,6 +367,7 @@ void HookInflictDamage(CVehicle* v, CEntity* damager, int weapon, float damage, 
                 SendDamage(TARGET_VEHICLE, nv->owner, nv->netId, weapon, damage, 0, 0, pos ? *pos : v->GetPosition());
             return;
         }
+        damage = ScaleMissionVehicleDamage(v, IsLocalPlayerEntity(damager) || IsRemotePlayerEntity(damager), damage);
     }
     g_origInflictDamage(v, damager, weapon, damage, pos);
 }
@@ -339,6 +390,19 @@ void HookRegisterKill(CPed* ped, CEntity* killer, int weapon, bool headshot) {
 
 void HandleDamage(uint8_t from, Reader& r) {
     uint8_t kind = r.U8(), owner = r.U8();
+    if (kind == SYNC_DIFFICULTY) {
+        if (r.Ok() && from == Net().HostId() && !Net().IsHost()) {
+            bool on = owner != 0;
+            bool announce = r.Remaining() >= 1 && r.U8() != 0;
+            if (g_partnerDifficulty != on || announce) {
+                g_partnerDifficulty = on;
+                if (announce)
+                    ui::TheChat().AddSystem(on ? TR("Динамическая сложность миссий: ВКЛ", "Dynamic mission difficulty: ON")
+                                               : TR("Динамическая сложность миссий: ВЫКЛ", "Dynamic mission difficulty: OFF"));
+            }
+        }
+        return;
+    }
     uint16_t netId = r.U16();
     int weapon = r.U8();
     float damage = r.F32();
@@ -362,7 +426,8 @@ void HandleDamage(uint8_t from, Reader& r) {
                 CVehicle* car = rp && rp->ped && rp->ped->InVehicle() ? rp->ped->Vehicle() : nullptr;
                 CEntity* byEnt = attacker;
                 if (weapon == WEAPON_RAMMEDBYCAR && car) g_origKillWithCar(ped, car, damage, false);
-                else if (weapon != WEAPON_RAMMEDBYCAR) g_origGenerateDamage(ped, byEnt, weapon, (int)damage, piece, dir);
+                else if (weapon != WEAPON_RAMMEDBYCAR)
+                    g_origGenerateDamage(ped, byEnt, weapon, ScaleMissionPedDamage(ped, true, (int)damage, piece), piece, dir);
             }
             LOGI("Player %d hit our ped %04X: weapon %d, damage %.0f, health now %.0f", from, netId, weapon, damage, ped->Health());
             if (ped->Health() <= 0.0f) {  // the loot falls in the killer's game
@@ -380,7 +445,8 @@ void HandleDamage(uint8_t from, Reader& r) {
     } else if (kind == TARGET_PLAYER) {
         int h = Peds::Instance().HandleOf(netId);
         CPed* npc = h >= 0 ? GetPed(h) : nullptr;
-        g_origGenerateDamage(FindPlayerPed(0), npc, weapon, (int)damage, piece, SideHere(npc, weapon, dir));
+        int dmg = ScaleMissionPedDamage(FindPlayerPed(0), false, (int)damage, piece);
+        g_origGenerateDamage(FindPlayerPed(0), npc, weapon, dmg, piece, SideHere(npc, weapon, dir));
         LOGI("An NPC %04X of player %d hit us: weapon %d, damage %.0f", netId, from, weapon, damage);
     } else if (kind == TARGET_PED_BY_CAR) {
         NetVehicle* nv = Vehicles::Instance().Find(by);
@@ -405,7 +471,7 @@ void HandleDamage(uint8_t from, Reader& r) {
             KeepWanted keep;
             AsPlayersHit player(nv->veh);
             const CVector at{p.x, p.y, p.z};
-            g_origInflictDamage(nv->veh, attacker, weapon, damage, &at);
+            g_origInflictDamage(nv->veh, attacker, weapon, ScaleMissionVehicleDamage(nv->veh, true, damage), &at);
         }
     } else if (kind == KILLED_BY_YOU) {
         int h = Peds::Instance().HandleOf(netId);  // its copy here: a civilian, it counts as what its owner has
@@ -570,6 +636,30 @@ public:
     }
     void OnPostProcess() override { E2e(); }
     void OnGameStarted() override { m_e2eStage = 0, m_e2eAt = 0; }
+    void OnSessionEnd() override { g_partnerDifficulty = true; }
+    void OnPeerJoin(uint8_t) override {
+        if (Net().Online() && Net().IsHost()) SyncDynamicDifficulty(Cfg().dynamicDifficulty, false);
+    }
+    void OnPeerResync(uint8_t) override {
+        if (Net().Online() && Net().IsHost()) SyncDynamicDifficulty(Cfg().dynamicDifficulty, false);
+    }
+    bool OnCommand(const std::string& cmd, const std::vector<std::string>& args) override {
+        if (cmd != "difficulty" && cmd != "diff") return false;
+        if (!Net().Online() || !Net().IsHost()) {
+            ui::TheChat().AddSystem(TR("Только хост может менять сложность миссий.", "Only the host can change mission difficulty."));
+            return true;
+        }
+        bool next = !Cfg().dynamicDifficulty;
+        if (!args.empty()) {
+            std::string a = ToLower(args[0]);
+            if (a == "on" || a == "1" || a == "true") next = true;
+            else if (a == "off" || a == "0" || a == "false") next = false;
+        }
+        Cfg().dynamicDifficulty = next;
+        flow::SaveConnectSettings();
+        SyncDynamicDifficulty(next, true);
+        return true;
+    }
 };
 
 Damage g_damage;
@@ -577,5 +667,18 @@ struct Reg {
     Reg() { core::RegisterModule(&g_damage); }
 } g_reg;
 }  // namespace
+
+void SyncDynamicDifficulty(bool on, bool announce) {
+    if (Net().Online() && Net().IsHost()) {
+        Writer w(proto::G_DAMAGE);
+        w.U8(SYNC_DIFFICULTY);
+        w.U8(on ? 1 : 0);
+        w.U8(announce ? 1 : 0);
+        Net().Send(proto::CH_RELIABLE, w);
+        if (announce)
+            ui::TheChat().AddSystem(on ? TR("Динамическая сложность миссий: ВКЛ", "Dynamic mission difficulty: ON")
+                                       : TR("Динамическая сложность миссий: ВЫКЛ", "Dynamic mission difficulty: OFF"));
+    }
+}
 
 }  // namespace coop

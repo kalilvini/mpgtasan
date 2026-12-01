@@ -2109,7 +2109,10 @@ void GunnerOn(CPlayerPed* me, int car) {
     CVector o = g_gunner.offset;
     if (std::fabs(o.x) > 0.3f) o.x = -o.x;
     else o.x += 0.7f;
-    if (int rank = PartnerRank(Net().MyId()); rank > 0) o.y += rank == 1 ? -0.8f : 0.8f;  // beside the first partner
+    if (int rank = PartnerRank(Net().MyId()); rank > 0) {
+        static constexpr float kGunnerY[4] = {0.0f, -0.8f, 0.8f, -1.5f};
+        o.y += kGunnerY[std::clamp(rank, 0, 3)];  // beside the first partner (up to 4 partners)
+    }
     int side = g_gunner.side == 1 || g_gunner.side == 3 ? 4 - g_gunner.side : g_gunner.side;
     if (!g_gunner.weapon) Cmd(0x09A3).I(1).Run();  // DRAW_CROSSHAIR: the box goes where the camera looks
     g_gunner.stood = me->GetPosition();

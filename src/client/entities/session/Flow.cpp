@@ -313,6 +313,7 @@ void SaveConnectSettings() {
     ini.SetInt("connect", "friendly_fire", cfg.friendlyFire);
     ini.SetInt("connect", "partner_teleport", cfg.partnerTeleport);
     ini.SetInt("connect", "shared_life", cfg.sharedLife);
+    ini.SetInt("connect", "dynamic_difficulty", cfg.dynamicDifficulty);
     ini.SetInt("connect", "max_players", cfg.maxPlayers);
     ini.SetInt("keys", "chat", cfg.chatKey);  // the keys page
     ini.SetInt("keys", "enter_as_passenger", cfg.passengerKey);

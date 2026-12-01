@@ -73,6 +73,18 @@ const Act kStand[] = {{"DEALER", "DEALER_IDLE", false, 0, kDealer, std::size(kDe
                       {"SMOKING", "M_smkstnd_loop", true, 0, kSmoke, std::size(kSmoke)}};
 const Act kClips = {kMocapBlock, nullptr, false, 0};  // standing as CJ does in the cutscenes: in place of all but smoking
 const Act kLean[] = {{"GANGS", "leanIDLE", false, 0.5f}, {"SMOKING", "M_smklean_loop", true, 0.24f}};
+const Act kKissA[] = {{"KISSING", "Playa_Kiss_01", false, 0},
+                      {"KISSING", "Playa_Kiss_02", false, 0},
+                      {"KISSING", "Playa_Kiss_03", false, 0}};
+const Act kKissB[] = {{"KISSING", "Grlfrd_Kiss_01", false, 0},
+                      {"KISSING", "Grlfrd_Kiss_02", false, 0},
+                      {"KISSING", "Grlfrd_Kiss_03", false, 0}};
+const Act kReact[] = {{"RIOT", "RIOT_CHANT", false, 0},
+                      {"ON_LOOKERS", "panic_hide", false, 0},
+                      {"DANCING", "dnce_M_b", false, 0},
+                      {"RIOT", "RIOT_FUKU", false, 0},
+                      {"ON_LOOKERS", "wave_loop", false, 0},
+                      {"DANCING", "dance_loop", false, 0}};
 
 template <size_t N>
 const Act* Pick(const Act (&list)[N], uint8_t i) {
@@ -85,6 +97,9 @@ const Act* ActOf(const Spot& s) {
         case POSE_WALK:
         case POSE_WAY: return MocapCount() > 1 ? &kClips : Pick(kStand, 1);  // what he does when CJ stops
         case POSE_LEAN: return Pick(kLean, s.act);
+        case POSE_KISS_A: return Pick(kKissA, s.act);
+        case POSE_KISS_B: return Pick(kKissB, s.act);
+        case POSE_REACT: return Pick(kReact, s.act);
         default: return nullptr;
     }
 }
@@ -454,11 +469,13 @@ struct Walker {
     float heading = 0, speed = 0;
     int turning = 0;  // on the spot: 1 to the left, -1 to the right
 };
-// behind CJ along his way, to one side
+// behind CJ along his way, to one side (supports 4 partners: side -1, 0, 1, 2)
 Walker WalkerNow(float floorZ, int side) {
     CVector dir = Flat(g_cjVel), left{-dir.y, dir.x, 0};
     Walker w;
-    w.feet = CVector{g_cjPos.x, g_cjPos.y, floorZ} - dir * 1.7f + left * (0.75f * (float)side);
+    float back = side >= 2 ? 2.55f : 1.7f;
+    float lat = side >= 2 ? -0.55f : 0.75f * (float)side;
+    w.feet = CVector{g_cjPos.x, g_cjPos.y, floorZ} - dir * back + left * lat;
     w.heading = HeadingOf(dir);
     w.speed = CjSpeed();
     return w;
@@ -825,9 +842,15 @@ void HoldWalk(CPed* ped, Held& h, const Spot& s, bool start) {
 void HoldWay(CPed* ped, Held& h, const Spot& s, bool start) {
     const Way* way = WayOf(g_cutscene.c_str(), s.rank);
     CVector aside{};
-    if (!way && s.rank) {  // none of its own: the first one's, a step off
+    if (!way && s.rank) {  // none of its own: the first one's, a step off (up to 4 partners)
         way = WayOf(g_cutscene.c_str());
-        if (way) aside = CVector{std::cos(way->front().heading), std::sin(way->front().heading), 0.0f} * (s.rank == 1 ? 0.9f : -0.9f);
+        if (way) {
+            float h = way->front().heading;
+            CVector right{std::cos(h), std::sin(h), 0.0f}, back{std::sin(h), -std::cos(h), 0.0f};
+            if (s.rank == 1) aside = right * 0.9f;
+            else if (s.rank == 2) aside = right * -0.9f;
+            else aside = right * 0.45f + back * 0.85f;
+        }
     }
     float t = CutsceneClock();
     Walker w;
@@ -872,6 +895,10 @@ void Prepare(const char* cutscene) {
     };
     for (const Act& a : kStand) request(a);
     for (const Act& a : kLean) request(a);
+    BlockReady("KISSING");
+    BlockReady("RIOT");
+    BlockReady("ON_LOOKERS");
+    BlockReady("DANCING");
     RequestModel(kCigarette);
     LoadAllRequestedModels(false);
 }
@@ -954,25 +981,50 @@ bool CurrentSpot(Spot& out) {
     return true;
 }
 
-// The first partner's spot as the host's game chose it; the next partners' stand by it, the same in all games
+// The first partner's spot as the host's game chose it; the next partners' (ranks 1..3) stand by it, the same in all games
 Spot ForRank(Spot s, int rank) {
     s.rank = (uint8_t)std::max(rank, 0);
     if (!s.rank || s.pose == POSE_HIDDEN || s.pose == POSE_WAY) return s;  // a way: its own per rank (WayOf)
     if (s.pose == POSE_WALK) {
-        s.act = (uint8_t)((s.act + s.rank) % 3);  // another side of CJ
+        s.act = (uint8_t)((s.act + s.rank) % 4);  // 4 distinct slots behind CJ
         return s;
     }
-    // a step along what the first one stands at, the next to its other side
-    s.ground = s.ground + CVector{std::cos(s.heading), std::sin(s.heading), 0.0f} * (s.rank == 1 ? 0.9f : -0.9f);
+    // rank 1: right, rank 2: left, rank 3: staggered behind (or further along the wall if leaning)
+    CVector right{std::cos(s.heading), std::sin(s.heading), 0.0f}, back{std::sin(s.heading), -std::cos(s.heading), 0.0f};
+    if (s.rank == 1) s.ground = s.ground + right * 0.9f;
+    else if (s.rank == 2) s.ground = s.ground + right * -0.9f;
+    else if (s.pose == POSE_LEAN) s.ground = s.ground + right * 1.75f;
+    else s.ground = s.ground + right * 0.45f + back * 0.85f;
+    return s;
+}
+
+Spot ForKiss(Spot s, bool second, uint8_t style) {
+    if (s.pose == POSE_HIDDEN) return s;
+    // Rotate 90 deg from the spot heading so the camera sees them kissing in profile, 1.0 m apart
+    float h = std::remainder(s.heading + 1.5707963f, 6.2831853f);
+    CVector fwd{-std::sin(h), std::cos(h), 0.0f};
+    s.ground = s.ground + fwd * (second ? 0.5f : -0.5f);
+    s.heading = second ? std::remainder(h + 3.14159265f, 6.2831853f) : h;
+    s.pose = second ? POSE_KISS_B : POSE_KISS_A;
+    s.act = style % 3;
+    s.rank = second ? 1 : 0;
+    return s;
+}
+
+Spot ForReact(Spot s, int rank, uint8_t act) {
+    s = ForRank(s, rank);
+    if (s.pose == POSE_HIDDEN) return s;
+    s.pose = POSE_REACT;
+    s.act = act % (uint8_t)std::size(kReact);
     return s;
 }
 
 const char* Describe(const Spot& s) {
     static char buf[96];
-    static const char* poses[] = {"stand", "lean", "out of the picture", "walk", "way"};
+    static const char* poses[] = {"stand", "lean", "out of the picture", "walk", "way", "kissA", "kissB", "react"};
     const Act* a = ActOf(s);
-    if (!a) return poses[std::min<int>(s.pose, 4)];
-    snprintf(buf, sizeof buf, "%s %s/%s", poses[std::min<int>(s.pose, 4)], a->block, a->anim ? a->anim : "clips");
+    if (!a) return poses[std::min<int>(s.pose, 7)];
+    snprintf(buf, sizeof buf, "%s %s/%s", poses[std::min<int>(s.pose, 7)], a->block, a->anim ? a->anim : "clips");
     return buf;
 }
 
@@ -1045,7 +1097,7 @@ void Hold(CPed* ped, const Spot& s) {
         h.stage = 2, h.checkedAt = NowMs();  // the task starts it next frame
         LOGI("Cutscene partner: %s/%s started", a->block, AnimNow(h, a));
     }
-    Live(ped, h, a);
+    if (s.pose != POSE_KISS_A && s.pose != POSE_KISS_B) Live(ped, h, a);
     // anything may end the animation (an event of the ped, the sync of a remote player): it starts again
     if (h.stage == 2 && NowMs() - h.checkedAt > 500) {
         h.checkedAt = NowMs();

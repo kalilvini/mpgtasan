@@ -14,7 +14,9 @@ namespace coop::scene {
 
 // POSE_WALK: along with CJ, behind him to one side (act: 0 left, 1 right, 2 right behind), as he goes
 // POSE_WAY: along the way of the scene (cutscene_ways.txt, in coop.asi), each game by its own clock of the cutscene
-enum Pose : uint8_t { POSE_STAND, POSE_LEAN, POSE_HIDDEN, POSE_WALK, POSE_WAY };
+// POSE_KISS_A / POSE_KISS_B: two random partners kissing in the background during the cutscene
+// POSE_REACT: remaining partners cheering, dancing, waving, or reacting behind the kissing couple
+enum Pose : uint8_t { POSE_STAND, POSE_LEAN, POSE_HIDDEN, POSE_WALK, POSE_WAY, POSE_KISS_A, POSE_KISS_B, POSE_REACT };
 
 struct Spot {
     game::CVector ground;  // where the feet are
@@ -42,8 +44,12 @@ void FollowSpot(const Spot& s);
 bool CurrentSpot(Spot& out);
 void TrackCj();                       // both games, every frame: where CJ goes (a walk takes the partner along)
 const char* Describe(const Spot& s);  // "lean GANGS/leanIDLE", for logs
-// The spot as the host's game chose it is the first partner's: the next partners' (rank 1, 2) stand by it, the same in all games
+// The spot as the host's game chose it is the first partner's: the next partners' (rank 1..3) stand by it, the same in all games
 Spot ForRank(Spot s, int rank);
+// Places a kissing couple (second = false for Playa_Kiss, true for Grlfrd_Kiss) facing each other at the scene's spot
+Spot ForKiss(Spot s, bool second, uint8_t style);
+// Places remaining partners beside the kissing couple with a fun reaction (cheering, dancing, horror, waving)
+Spot ForReact(Spot s, int rank, uint8_t act);
 // Keeps the ped on the spot with the spot's animation. Call every frame while the cutscene runs.
 void Hold(game::CPed* ped, const Spot& s);
 // What the held ped plays now ("BLOCK/anim"), empty when nothing does.

@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
+#include <random>
 #include <set>
 #include <string>
 #include <vector>
@@ -42,7 +43,7 @@ using namespace game;
 using game::script::Cmd;
 using game::de::Id;
 
-enum : uint8_t { CS_LOAD = 1, CS_START = 2, CS_END = 3, CS_SKIP_VOTE = 4, CS_SKIP_STATE = 5, CS_SPOT = 6, CS_ABSENT = 7, CS_WIDE = 8 };
+enum : uint8_t { CS_LOAD = 1, CS_START = 2, CS_END = 3, CS_SKIP_VOTE = 4, CS_SKIP_STATE = 5, CS_SPOT = 6, CS_ABSENT = 7, CS_WIDE = 8, CS_KISS = 9 };
 
 bool Running() { return Ref<uint8_t>(DE(CCutsceneMgr_ms_running)) != 0; }
 #ifdef __ANDROID__  // Android: ms_finished is not exported; HasCutsceneFinished is true while no cutscene runs (callers pair it with Running())
@@ -87,6 +88,7 @@ std::set<uint8_t> g_absent;       // host: partners that stay out of the scene (
 bool g_wide = false;              // host: widescreen as last sent
 
 int g_state = 0;  // partner: 0 none, 1 loading, 2 running, 3 ending
+char g_partnerName[32] = {};      // partner: name of cutscene currently loading/running (dedups host resync broadcasts)
 bool g_startRequested = false;
 CVector g_offset;
 int32_t g_area = 0;
@@ -112,6 +114,11 @@ uint64_t g_skipSince = 0;        // host: when the vote began
 std::set<uint8_t> g_skipYes;
 uint8_t g_skipNo = 0xFF;         // who wants to watch on (shown for a moment)
 uint64_t g_skipNoMs = 0;
+
+// random kissing couple picked per cutscene (2 random non-absent partners when >= 2 partners are online)
+uint8_t g_kissA = 0xFF, g_kissB = 0xFF, g_kissStyle = 0;
+bool g_kissPicked = false;
+uint32_t g_csSeq = 0;
 
 // ---------------------------------------------------------------- skip vote
 void SendSkipState() {
@@ -209,6 +216,52 @@ void HandleSkip(uint8_t from, uint8_t op, Reader& r) {
 }
 
 // ---------------------------------------------------------------- host
+void SendKiss() {
+    Writer w(proto::G_CUTSCENE);
+    w.U8(CS_KISS);
+    w.Str("", 32);
+    w.I32(0);
+    w.Vec({0, 0, 0});
+    w.U8(g_kissA);
+    w.U8(g_kissB);
+    w.U8(g_kissStyle);
+    Net().Send(proto::CH_RELIABLE, w);
+}
+
+void PickKissCouple() {
+    if (g_kissPicked) return;
+    std::vector<uint8_t> cand;
+    for (auto& [id, peer] : Net().Peers()) {
+        const RemotePlayer* rp = Players::Instance().Get(id);
+        if (rp && rp->ped && !g_absent.count(id)) cand.push_back(id);
+    }
+    if (cand.size() < 2) return;
+    std::mt19937 rng((uint32_t)(NowMs() ^ (++g_csSeq * 2654435761u)));
+    std::shuffle(cand.begin(), cand.end(), rng);
+    g_kissA = cand[0];
+    g_kissB = cand[1];
+    g_kissStyle = (uint8_t)(rng() % 3);
+    g_kissPicked = true;
+    SendKiss();
+    LOGI("Cutscene kissing couple picked: %s & %s (style %u)", Net().PeerName(g_kissA).c_str(), Net().PeerName(g_kissB).c_str(),
+         (unsigned)g_kissStyle);
+}
+
+scene::Spot SpotForPlayer(const scene::Spot& base, uint8_t id) {
+    if (g_kissA != 0xFF && g_kissB != 0xFF) {
+        if (id == g_kissA) return scene::ForKiss(base, false, g_kissStyle);
+        if (id == g_kissB) return scene::ForKiss(base, true, g_kissStyle);
+        // Non-kissing partners stand beside the kissing couple (ranks starting at 1 so they don't overlap center)
+        int rank = 1;
+        uint8_t me = Net().MyId(), host = Net().HostId();
+        if (me != host && me != g_kissA && me != g_kissB && me < id) ++rank;
+        for (auto& [other, peer] : Net().Peers())
+            if (other != host && other != g_kissA && other != g_kissB && other < id) ++rank;
+        return scene::ForReact(base, rank, (uint8_t)((g_kissStyle + id + g_kissA) % 6));
+    }
+    return scene::ForRank(base, PartnerRank(id));
+}
+
 void SendSpot(const scene::Spot& sp) {
     Writer w(proto::G_CUTSCENE);
     w.U8(CS_SPOT);
@@ -229,6 +282,8 @@ void HookLoad(const char* name) {
             g_hostCs = false;
         }
         g_absent.clear();
+        g_kissA = g_kissB = 0xFF;
+        g_kissPicked = false;
         strncpy(g_hostName, name, sizeof(g_hostName) - 1);
         scene::SetCutscene(name);
         scene::Prepare(name);  // before the cutscene's own streaming requests
@@ -259,6 +314,7 @@ void ReleasePartners() {
 
 // the partner's copy where the scene's spot is; none chosen (or no cutscene CJ): beside the cutscene CJ
 void HostHoldPartners() {
+    PickKissCouple();
     scene::TrackCj();
     scene::Analyse();
     scene::Spot sp;
@@ -275,7 +331,7 @@ void HostHoldPartners() {
         const RemotePlayer* rp = Players::Instance().Get(id);
         if (!rp || !rp->ped || g_absent.count(id)) continue;
         if (haveSpot && sp.ground.Length2D() > 10.0f) {
-            scene::Hold(rp->ped, scene::ForRank(sp, PartnerRank(id)));  // the next partners stand by the first, the same in all games
+            scene::Hold(rp->ped, SpotForPlayer(sp, id));  // kissing couple + other partners placed the same in all games
             if (k++ == 0 && !g_placedLogged) {
                 g_placedLogged = true;
                 LOGI("Cutscene partner copy placed at %.1f,%.1f,%.1f (CJ %.1f,%.1f,%.1f)", rp->ped->GetPosition().x, rp->ped->GetPosition().y,
@@ -356,10 +412,26 @@ void ReturnToCar() {
     int h = GetPedRef(FindPlayerPed(0));
     // only where it was left: a car that moved or sank meanwhile (its ground was not loaded) stays where it is
     bool there = v && (v->GetPosition() - g_scenePos).Length() < 6.0f;
-    if (there && v->Health() > 0.0f && !(g_csSeat < 0 ? v->Driver() : v->Passengers()[g_csSeat])) {
-        if (g_csSeat < 0) Cmd(0x036A).I(h).I(g_csCar).Run();  // WARP_CHAR_INTO_CAR
-        else Cmd(0x0430).I(h).I(g_csCar).I(g_csSeat).Run();    // WARP_CHAR_INTO_CAR_AS_PASSENGER
-        LOGI("Back in the vehicle the cutscene took us out of");
+    if (there && v->Health() > 0.0f) {
+        if (g_csSeat < 0) {
+            if (!v->Driver()) {
+                Cmd(0x036A).I(h).I(g_csCar).Run();  // WARP_CHAR_INTO_CAR
+                LOGI("Back in the vehicle the cutscene took us out of");
+            }
+        } else {
+            int seat = g_csSeat < v->MaxPassengers() && !v->Passengers()[g_csSeat] ? g_csSeat : -1;
+            if (seat < 0) {
+                for (int s = 0; s < v->MaxPassengers() && s < 8; ++s)
+                    if (!v->Passengers()[s]) {
+                        seat = s;
+                        break;
+                    }
+            }
+            if (seat >= 0) {
+                Cmd(0x0430).I(h).I(g_csCar).I(seat).Run();  // WARP_CHAR_INTO_CAR_AS_PASSENGER
+                LOGI("Back in the vehicle the cutscene took us out of (seat %d)", seat);
+            }
+        }
     }
     g_csCar = g_csSeat = -1;
 }
@@ -380,7 +452,7 @@ void LeaveScene() {
     CVector dest = g_scenePos;
     int8_t destArea = g_sceneArea;
     if (g_hostEndPos.Length2D() > 10.0f && (g_hostEndPos - g_offset).Length2D() > 50.0f) {
-        dest = g_hostEndPos;
+        dest = g_hostEndPos + PartnerSide(g_sceneHeading, Net().MyId(), 1.2f);
         destArea = (int8_t)g_hostEndArea;
     }
 
@@ -409,6 +481,10 @@ void PartnerClear() {
     Cmd(0x02EB).Run();            // RESTORE_CAMERA_JUMPCUT
     Cmd(0x01B4).I(0).I(1).Run();  // SET_PLAYER_CONTROL on
     g_state = 0;
+    g_partnerName[0] = 0;
+    g_absent.clear();
+    g_kissA = g_kissB = 0xFF;
+    g_kissPicked = false;
     g_fadeInAt = 0;
     g_finishNow = g_finishCalled = g_startRequested = false;
     LOGI("Host cutscene finished here");
@@ -430,15 +506,25 @@ void HandleCutscene(uint8_t from, Reader& r) {
     Vec3 at = r.Vec();
     std::string table = op == CS_LOAD ? r.Str(8) : std::string();
     if (op == CS_SKIP_VOTE || op == CS_SKIP_STATE) return HandleSkip(from, op, r);
-    if (op == CS_ABSENT) {  // a partner out of the scene: the skip vote does not wait for it
-        if (Net().IsHost() && r.Ok()) g_absent.insert(from), g_skipYes.erase(from);
+    if (op == CS_ABSENT) {  // a partner out of the scene: skip vote and partner cutscene placement ignore it
+        if (r.Ok()) {
+            g_absent.insert(from);
+            if (Net().IsHost()) {
+                g_skipYes.erase(from);
+                if (from == g_kissA || from == g_kissB) g_kissA = g_kissB = 0xFF, g_kissPicked = false;
+            }
+        }
         return;
     }
     if (!r.Ok() || from != Net().HostId() || Net().IsHost() || !core::IsPlayerReady() || !flow::InHostWorld()) return;
     if (op == CS_LOAD) {
+        // Ignore duplicate CS_LOAD for the cutscene already loading/playing (e.g. host broadcast on another peer's resync)
+        if ((g_state == 1 || g_state == 2) && g_partnerName[0] && !_stricmp(g_partnerName, name.c_str())) return;
         // the previous one is cleared first (its end may come in the same frame as the next load)
         if (g_state == 2) PartnerEnd();
         if (g_state != 0) PartnerClear();
+        strncpy(g_partnerName, name.c_str(), sizeof g_partnerName - 1);
+        g_partnerName[sizeof g_partnerName - 1] = 0;
         // An aircraft, a boat or the air (a parachute, a jetpack) stays out of the scene: loading takes the player out of its
         // vehicle, and after it the player would be back in mid-air or in the water, with the aircraft gone on. A car or a
         // bike gets out and back in.
@@ -463,6 +549,7 @@ void HandleCutscene(uint8_t from, Reader& r) {
         g_state = 1;
         g_startRequested = false;
     } else if (op == CS_START) {
+        if (g_state == 2) return;  // already running this cutscene (duplicate broadcast on another peer's resync)
         g_startRequested = true;
         g_area = area & 0xFF;
         g_offset = {at.x, at.y, at.z};
@@ -482,6 +569,9 @@ void HandleCutscene(uint8_t from, Reader& r) {
             sp.ground = g_offset.Length2D() > 10.0f ? g_offset + CVector{2.0f, 0.0f, 0.0f} : g_scenePos;
         }
         if (r.Ok()) scene::FollowSpot(sp);
+    } else if (op == CS_KISS) {
+        uint8_t a = r.U8(), b = r.U8(), style = r.U8();
+        if (r.Ok()) g_kissA = a, g_kissB = b, g_kissStyle = style;
     } else if (op == CS_END) {
         g_hostEndPos = {at.x, at.y, at.z};
         g_hostEndArea = area & 0xFF;
@@ -516,7 +606,12 @@ void PartnerUpdate() {
             if (sp.ground.Length2D() < 10.0f) {
                 sp.ground = g_offset.Length2D() > 10.0f ? g_offset + CVector{2.0f, 0.0f, 0.0f} : g_scenePos;
             }
-            scene::Hold(me, scene::ForRank(sp, PartnerRank(Net().MyId())));
+            scene::Hold(me, SpotForPlayer(sp, Net().MyId()));
+            for (auto& [id, peer] : Net().Peers()) {
+                if (id == Net().HostId() || g_absent.count(id)) continue;
+                if (const RemotePlayer* rp = Players::Instance().Get(id); rp && rp->ped)
+                    scene::Hold(rp->ped, SpotForPlayer(sp, id));
+            }
             if (!g_placedLogged) {
                 g_placedLogged = true;
                 CEntity* cj = scene::CutsceneCj();
@@ -722,15 +817,22 @@ public:
     }
 
     void OnPeerResync(uint8_t) override {
-        // a partner joining during the host's cutscene loads it too, from the start
+        // a partner joining during the host's cutscene loads it too, from the start (existing partners ignore the duplicate)
         if (!m_hooked || !Net().IsHost() || !g_hostCs || !g_hostName[0]) return;
         Send(CS_LOAD, g_hostName);
         Send(CS_START, "", g_hostArea | (g_wide ? 0x100 : 0), g_hostOffset);
+        scene::Spot sp;
+        if (scene::CurrentSpot(sp)) SendSpot(sp);
+        if (g_kissA != 0xFF && g_kissB != 0xFF) SendKiss();
     }
     void OnPeerLeave(uint8_t id) override {
         if (!m_hooked) return;
         g_skipYes.erase(id);
         g_absent.erase(id);
+        if (id == g_kissA || id == g_kissB) {
+            g_kissA = g_kissB = 0xFF;
+            if (Net().IsHost() && g_hostCs) SendKiss();
+        }
         if (!Net().IsHost() && id == Net().HostId() && core::IsPlayerReady()) Abort();
     }
     void OnSessionEnd() override {
@@ -756,9 +858,12 @@ private:
     static void Reset() {
         g_hostCs = g_startRequested = g_inScene = g_finishNow = g_finishCalled = g_skipHeld = g_skipOpen = g_held = g_wide = g_ownWide = false;
         g_state = 0;
+        g_partnerName[0] = 0;
         g_csCar = g_csSeat = -1;
         g_fadeInAt = 0;
         g_absent.clear();
+        g_kissA = g_kissB = 0xFF;
+        g_kissPicked = false;
         scene::ReleaseAll();  // the world they stood in is gone
         g_hiddenHosts.clear();
         g_skipYes.clear();

@@ -200,7 +200,7 @@ void RenderConnectMenu() {
     float lh = g.LineHeight(FONT_NORMAL), sh = g.LineHeight(FONT_SMALL), mh = g.LineHeight(FONT_MENU),
           ch = g.LineHeight(FONT_MENU_SMALL), bh = g.LineHeight(FONT_BIG);
     float rowH = lh + 14 * s;
-    float W = 820 * s, H = 690 * s;
+    float W = 820 * s, H = 760 * s;
     float x = (g.Width() - W) * 0.5f, y = (g.Height() - H) * 0.5f;
     float cx = x + 52 * s, cw = W - 104 * s;
     float room = mh * 1.6f;  // the space beside a menu item's name
@@ -338,6 +338,15 @@ void RenderConnectMenu() {
                 Players::Instance().SetMarkColour(kColours[((i < 5 ? i : 0) + d + 5) % 5]);
             cy += rowH;
         }
+        if (host) {
+            cy += 18 * s;
+            if (w::Checkbox("diff_live", cx, cy, TR("Динамическая сложность миссий", "Dynamic mission difficulty"),
+                            Cfg().dynamicDifficulty)) {
+                flow::SaveConnectSettings();
+                SyncDynamicDifficulty(Cfg().dynamicDifficulty, true);
+            }
+            cy += lh * 0.8f + 10 * s;
+        }
     } else if (busy) {
         // ---- connecting / starting / loading, in the middle of the body
         float barH = 6 * s;
@@ -430,7 +439,9 @@ void RenderConnectMenu() {
             bool noTeleport = !Cfg().partnerTeleport;
             if (w::Checkbox("tp", cx, cy, TR("Запретить напарникам /tp и /tphere", "No /tp and /tphere for partners"), noTeleport))
                 Cfg().partnerTeleport = !noTeleport;
-            cy += lh * 0.8f + 22 * s;
+            cy += lh * 0.8f + 16 * s;
+            w::Checkbox("diff", cx, cy, TR("Динамическая сложность миссий", "Dynamic mission difficulty"), Cfg().dynamicDifficulty);
+            cy += lh * 0.8f + 20 * s;
         }
 
         // the main action: a big menu item in the middle, lit like the selected entry of the game's menus

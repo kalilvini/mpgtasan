@@ -29,7 +29,7 @@ void WriteDefaultConfig(const std::wstring& path) {
         "port = 7788\n"
         "; Оставьте пустым, если пароль не нужен.\n"
         "password =\n"
-        "max_players = 2\n"
+        "max_players = 5\n"
         "; Ник игрока, который всегда будет хостом. Если пусто, хостом становится тот, кто зашёл первым.\n"
         "host =\n"
         "motd = Добро пожаловать! Чтобы увидеть список команд, напишите /help.\n"
@@ -66,7 +66,7 @@ Config ConfigFromArgs(const std::vector<std::wstring>& args) {
     cfg.name = ini.Get("server", "name", cfg.name);
     cfg.port = (uint16_t)ini.GetInt("server", "port", kDefaultPort);
     cfg.password = ini.Get("server", "password", "");
-    cfg.maxPlayers = ini.GetInt("server", "max_players", 2);
+    cfg.maxPlayers = ini.GetInt("server", "max_players", 5);
     cfg.hostName = ini.Get("server", "host", "");
     cfg.motd = ini.Get("server", "motd", cfg.motd);
     cfg.friendlyFire = ini.GetBool("server", "friendly_fire", false);

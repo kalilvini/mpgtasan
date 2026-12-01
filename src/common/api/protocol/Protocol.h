@@ -13,7 +13,7 @@
 
 namespace coop::proto {
 
-constexpr int kMaxPlayers = 4;  // the host chooses 2 to 4 creating the game (the copies take turns in CWorld::Players[1])
+constexpr int kMaxPlayers = 5;  // the host chooses 2 to 5 creating the game (the copies take turns in CWorld::Players[1])
 constexpr uint8_t kServerId = 255;
 constexpr size_t kMaxChatLen = 160;
 constexpr size_t kWorldChunk = 16 * 1024;

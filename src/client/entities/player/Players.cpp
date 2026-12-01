@@ -643,8 +643,9 @@ int PartnerRank(uint8_t id) {
 }
 
 CVector PartnerSide(float heading, uint8_t id, float apart) {
-    int rank = PartnerRank(id);
-    float a = heading + (rank == 1 ? 3.14159265f : rank >= 2 ? -1.5707963f : 0.0f);
+    static constexpr float kAngles[4] = {0.0f, 3.14159265f, -1.5707963f, 1.5707963f};
+    int rank = std::max(PartnerRank(id), 0);
+    float a = heading + kAngles[rank % 4];
     return CVector{std::cos(a), std::sin(a), 0.0f} * apart;
 }
 

@@ -41,7 +41,7 @@ static void WriteDefaultConfig(const std::wstring& path) {
         "; Оставьте пустым, если пароль не нужен.\r\n"
         "password =\r\n"
         "; Сколько игроков в игре: от 2 до 4.\r\n"
-        "max_players = 2\r\n"
+        "max_players = 5\r\n"
         "; Ник игрока, который всегда будет хостом. Если пусто, хостом становится тот, кто зашёл первым.\r\n"
         "host =\r\n"
         "motd = Добро пожаловать! Чтобы увидеть список команд, напишите /help.\r\n"
@@ -142,7 +142,7 @@ int wmain(int argc, wchar_t** argv) {
     cfg.name = ini.Get("server", "name", cfg.name);
     cfg.port = (uint16_t)ini.GetInt("server", "port", kDefaultPort);
     cfg.password = ini.Get("server", "password", "");
-    cfg.maxPlayers = ini.GetInt("server", "max_players", 2);
+    cfg.maxPlayers = ini.GetInt("server", "max_players", 5);
     cfg.hostName = ini.Get("server", "host", "");
     cfg.motd = ini.Get("server", "motd", cfg.motd);
     cfg.friendlyFire = ini.GetBool("server", "friendly_fire", false);

@@ -117,7 +117,9 @@ void Vehicles::ApplySeats() {
         }
         NetVehicle* nv = Find(rp.vehNetId);
         if (!nv || !Alive(*nv)) continue;  // the vehicle announcement has not arrived yet
-        if (ped->InVehicle() && ped->Vehicle() == nv->veh && PassengerSeatOf(nv->veh, ped) == rp.seat) {
+        int curSeat = ped->InVehicle() && ped->Vehicle() == nv->veh ? PassengerSeatOf(nv->veh, ped) : -2;
+        bool seatMatches = curSeat == rp.seat || (rp.seat >= 0 && curSeat >= 0 && nv->veh->Passengers()[rp.seat] && nv->veh->Passengers()[rp.seat] != ped);
+        if (ped->InVehicle() && ped->Vehicle() == nv->veh && seatMatches) {
             if (rp.enterTaskMs) {  // got in by its own enter task, no warp
                 LOGD("Remote player %d: enter of vehicle %04X: copy seated by its own task after %llu ms, no warp", id, rp.vehNetId,
                      (unsigned long long)(NowMs() - rp.enterTaskMs));
@@ -148,9 +150,18 @@ void Vehicles::ApplySeats() {
             Cmd(0x036A).I(rp.pedHandle).I(nv->handle).Run();              // WARP_CHAR_INTO_CAR
             if (nv->veh->Driver() == ped) nv->veh->SetStatus(3);          // STATUS_PHYSICS: its owner's state moves it
         } else {
-            if (SeatOrAny(nv->veh, rp.seat) < 0 || nv->veh->Passengers()[rp.seat]) continue;  // no such seat, or taken
+            int seat = SeatOrAny(nv->veh, rp.seat);
+            if (seat < 0 || nv->veh->Passengers()[seat]) {
+                seat = -1;
+                for (int s = 0; s < nv->veh->MaxPassengers() && s < 8; ++s)
+                    if (!nv->veh->Passengers()[s]) {
+                        seat = s;
+                        break;
+                    }
+            }
+            if (seat < 0) continue;  // no free passenger seat
             RemoteSlot slot(ped);
-            Cmd(0x0430).I(rp.pedHandle).I(nv->handle).I(rp.seat).Run();  // WARP_CHAR_INTO_CAR_AS_PASSENGER
+            Cmd(0x0430).I(rp.pedHandle).I(nv->handle).I(seat).Run();  // WARP_CHAR_INTO_CAR_AS_PASSENGER
         }
         LOGI("Remote player %d put into vehicle %04X seat %d (now in %d)", id, rp.vehNetId, rp.seat, ped->InVehicle());
         LOGD("Remote player %d: enter of vehicle %04X: fell back to warp (%s)", id, rp.vehNetId, why);

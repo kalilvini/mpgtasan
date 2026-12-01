@@ -63,6 +63,7 @@ bool ClientConfig::Load(const std::wstring& coopDirectory) {
     friendlyFire = ini.GetBool("connect", "friendly_fire", friendlyFire);
     partnerTeleport = ini.GetBool("connect", "partner_teleport", partnerTeleport);
     sharedLife = ini.GetBool("connect", "shared_life", sharedLife);
+    dynamicDifficulty = ini.GetBool("connect", "dynamic_difficulty", dynamicDifficulty);
     maxPlayers = std::clamp(ini.GetInt("connect", "max_players", maxPlayers), 2, proto::kMaxPlayers);
 
     partnerBlip = ini.GetBool("game", "partner_blip", partnerBlip);

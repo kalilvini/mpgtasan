@@ -183,7 +183,7 @@ void TakeAway(CPlayerPed* me) {
 
 // beside the host's turret: the roof's floor as high as the turret's, room for CJ
 bool TurretSpot(CVector& out) {
-    int first = std::max(PartnerRank(Net().MyId()), 0) * 4;  // the next partners begin elsewhere round the host's
+    int first = std::max(PartnerRank(Net().MyId()), 0) * 3;  // the next partners begin elsewhere round the host's (4 x 90 deg)
     for (float r : {2.5f, 3.5f, 1.8f})
         for (int k = 0; k < 12; ++k) {
             float a = (float)(k + first) * 0.5235988f;
@@ -237,7 +237,7 @@ void GiveTurret(CPlayerPed* me) {
 // (31.10, the fourth test).
 bool ToyPlace(CVector& out) {
     float below = g_phase.area ? 7.0f : 1.5f;
-    int first = std::max(PartnerRank(Net().MyId()), 0) * 4;
+    int first = std::max(PartnerRank(Net().MyId()), 0) * 3;
     for (float r : {6.0f, 4.0f, 8.0f})
         for (int k = 0; k < 12; ++k) {
             float a = g_phase.heading * 0.0174533f + (float)(k + first) * 0.5235988f;

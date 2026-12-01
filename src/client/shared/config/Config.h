@@ -19,7 +19,8 @@ struct ClientConfig {
     bool friendlyFire = false;  // host: the players can hurt each other
     bool partnerTeleport = true;  // host: the partners may use /tp and /tphere
     bool sharedLife = false;      // host: a partner's death fails the host's story mission
-    int maxPlayers = 2;           // host: how many play, 2 to 4
+    bool dynamicDifficulty = true;  // host: scale mission enemy/vehicle durability & damage with online player count
+    int maxPlayers = 5;           // host: how many play, 2 to 5
 
     // [game]
     bool partnerBlip = true;          // the other players' marks on the radar and the map
@@ -61,6 +62,7 @@ struct ClientConfig {
 };
 
 ClientConfig& Cfg();
+void SyncDynamicDifficulty(bool on, bool announce = true);
 
 }  // namespace coop
 
