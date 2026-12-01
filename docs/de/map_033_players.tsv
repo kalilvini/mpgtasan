@@ -1,0 +1,2 @@
+name	kind	de_rva	sig	sig_off	notes
+CPedGroups::RemoveGroup	fn	123CD80	40 57 48 83 EC 20 48 63 C1	0	void(int group); 1.0 0x5FB870. sub_14123CD80. Conf H

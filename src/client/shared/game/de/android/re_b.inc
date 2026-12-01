@@ -1,0 +1,21 @@
+// Android rows resolved by RE slice re_b (see the row comments for the proof).
+
+A_ROW(CText_MissionName, "TheText", 0x22)  // CText::GetNameOfLoadedMissionText (0x057d7c08) does add x1, x0, #0x22; TheText is exported at 0x0ae2af60
+A_ROW(FName_NamePool, "GRegisterVGDStreamObjectVersion", 0x1880)  // FName::GetEntry (0x064f4510) reads block[i] at 0x0af39800+0x40+8*i; matching Progress.cpp DE+0x10+8*i requires base 0x0af39830 = GRegisterVGDStreamObjectVersion (0x0af37fb0) + 0x1880
+A_ROW(FName_FromString, "_ZN5FNameC1EPKci9EFindName", 0)  // FName::FName(char const*, int, EFindName) at 0x064f50ec initializes *this (8-byte FName) from name, number, findType
+// TODO CPad_AimAction: PC desktop UE input action object pointer (0x14572A608) has no equivalent on Android. CPad::ProcessPCSpecificStuff is a ret stub (0x0546c6d8); input routes through FAndroidInputInterface::QueueTouchInput / UPlayerInput::InputTouch. Guard Players.cpp:112,132,182 with Has(CPad_AimAction).
+A_ROW(CMenuManager_DoSettingsBeforeStartingAGame, "_Z26SettingsBeforeStartingGamev", 0)  // SettingsBeforeStartingGame() at 0x054fef68; sets start-game flag byte (+0x6c) and resets CAudioEngine, identical to PC CMenuManager::DoSettingsBeforeStartingAGame
+// TODO Gameface_Singleton: no Coherent Gameface singleton on Android (PC 0x145724750); Android UI is driven by UGameterface::StaticInstance (_ZN12UGameterface14StaticInstanceE 0x0a9e93f0) / Slate. Players.cpp:102,122,637 should remove Gameface_Singleton from need[] or guard with Has(Gameface_Singleton).
+// TODO CWeaponIcon_GetTextureName: no CWeaponIcon class on Android (PC 0x1411E6870); Android weapon UI is handled by touch interface widget textures (CTouchInterface::GetWidgetTextureName 0x05505f68). Renderer.cpp:500 already guards with Has(CWeaponIcon_GetTextureName).
+A_ROW(CPlatformFeatures_Get, "_ZN23IPlatformFeaturesModule17GetSaveGameSystemEv", 0)  // IPlatformFeaturesModule::GetSaveGameSystem() at 0x09265830 returns ISaveGameSystem* (0x0a970210); on PC CPlatformFeatures::Get returned IPlatformFeaturesModule* requiring virtual call slot 8.
+A_ROW(CPad_Pad0, "Pads", 0)  // CPad::GetPad(0) at 0x0545b8b0 returns Pads (0x0aac9f38)
+// TODO CPad_AimHeldTimer: PC desktop aim hold timer float (0x14572AFEC) updated in PC on-foot pad code. Android does not update this variable (CPad::ProcessPCSpecificStuff is ret at 0x0546c6d8). Guard Players.cpp:114,134 with Has(CPad_AimHeldTimer).
+A_ROW(CMenuManager_RequestLoadSlot, "_Z13Menu_LoadSloti", 0)  // Menu_LoadSlot(int) at 0x054ff33c; checks CheckSlotDataValid(slot, true), calls SettingsBeforeStartingGame(), sets gMobileMenu+0x6d, identical to PC CMenuManager::RequestLoadSlot
+A_ROW(CClock_ms_nGameDayOfWeek, "_ZN6CClock10CurrentDayE", 0)  // CClock::CurrentDay at 0x0aac9416; initialized to 4 (Wednesday) in CClock::Initialise (0x0542f0a4)
+A_ROW(CCheat_m_aCheatFuncs, "_ZN6CCheat17m_aCheatFunctionsE", 0)  // CCheat::m_aCheatFunctions at 0x0a95f620; 117-entry function pointer table (936 bytes) indexed by CCheat::ActivateCheat (0x05362b68)
+A_ROW(CCheat_ApplyCheat, "_ZN6CCheat13ActivateCheatEjbb", 0)  // CCheat::ActivateCheat(unsigned int, bool, bool) at 0x05362b2c; called on cheat match with (id, false, false)
+A_ROW(CCheat_AddToCheatString_call, "_ZN6CCheat16AddToCheatStringEcb", 0x3d8)  // CCheat::AddToCheatString(char, bool) at 0x053626fc calls CCheat::ActivateCheat at 0x05362ad4 (offset 0x3d8)
+// TODO CPad_HidDevices: PC Windows raw HID device pointer table (0x145725108) has no equivalent on Android. Android handles controller input via Android OS / UE4 FAndroidInputInterface, not raw Windows HID. Players.cpp:94 already guards with Has(CPad_HidDevices).
+// TODO CPad_HidDeviceIndex: PC Windows HID device index (0x145725128) has no equivalent on Android. Players.cpp:94 already guards with Has(CPad_HidDeviceIndex).
+// TODO CControls_IsActionDown: PC desktop UE action mapping wrapper (0x1411CF200) has no equivalent symbol on Android. On Android, touch controls use CTouchInterface widgets and gamepad actions use CControllerConfigManager. Peds.cpp:1432 already guards with Has(CControls_IsActionDown).
+// Skipped per integrator: CFont_State, CSprite2d_SubmitQuad, CSprite2d_QuadVertices, CSprite2d_FillRectVertices, CSprite2d_DrawTexturedQuad, CSprite2d_CurrentSprite

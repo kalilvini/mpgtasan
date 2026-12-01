@@ -1,0 +1,22 @@
+CWeaponInfo_aWeaponInfo: src/client/features/story/missions/Missions.cpp src/client/features/story/rc-toys/RcToys.cpp src/client/features/weapon-gift/WeaponGift.cpp 
+CVehicle_SpecialHydraulicWheels0: src/client/entities/vehicle/VehicleSeats.cpp src/client/entities/vehicle/Vehicles.cpp 
+CAnimSkeleton_GetBoneMatrix: src/client/entities/player/Players.cpp src/client/features/props/Props.cpp 
+CModelInfo_MI_OYSTER: src/client/features/pickups/Pickups.cpp 
+CModelInfo_MI_HORSESHOE: src/client/features/pickups/Pickups.cpp 
+CVehicle_SetCreatedBy: src/client/entities/vehicle/Vehicles.cpp 
+CTrain_pTrackNodes: src/client/features/trains/Trains.cpp 
+CTrain_NumTrackNodes: src/client/features/trains/Trains.cpp 
+CTaskComplexGoPickUpEntity_ctor: src/client/features/mission-objects/Objects.cpp 
+CModelInfo_MI_BRIBE: src/client/features/pickups/Pickups.cpp 
+CGarages_aCarsInSafeHouses: src/client/features/garages/Garages.cpp 
+CGarages_Update_call: src/client/features/garages/Garages.cpp 
+CGarages_CloseHideOutGaragesBeforeSave_StoreCars_call: src/client/features/garages/Garages.cpp 
+CGarage_Update_StoreCars_call: src/client/features/garages/Garages.cpp 
+CGarage_Update_PositionStoredCars_call: src/client/features/garages/Garages.cpp 
+CGarage_PositionStoredCars: src/client/features/garages/Garages.cpp 
+CAudioEngine_SetMissionAudioTarget: src/client/features/story/mission-speech/MissionSpeech.cpp 
+CAEVehicleAudioEntity_PlayerCarSettings: src/client/features/radio/Radio.cpp 
+CAEVehicleAudioEntity_PlayHorn: src/client/entities/vehicle/Vehicles.cpp 
+CAERadioTrackManager_CheckForStationRetune_call: src/client/features/radio/Radio.cpp 
+CAEPedWeaponAudioEntity_WeaponFire: src/client/features/shots/Shots.cpp 
+CEntity_CreateRwObject: src/client/features/story/pool/Pool.cpp 

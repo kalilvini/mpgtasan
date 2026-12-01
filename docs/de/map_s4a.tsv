@@ -1,0 +1,6 @@
+name	kind	de_rva	sig	sig_off	notes
+CVehicleModelInfo::ms_compsToUse	global_ref	120CBD2	0F BE 05 ?? ?? ?? ?? BB ?? ?? ?? ??	0	u8[2] at 0x145030F0C (-2 random, 1.0 0x8A6458); read by sub_14120CAC0 (ChooseComponent) at 0x14120CBD2; disp_at=+3 global=5030F0C
+CGarages::IsPointWithinHideOutGarage	fn	109B160	48 83 EC 18 4C 8B C1 48 8D 15 ?? ?? ?? ?? 4C 8D 0D ?? ?? ?? ?? 0F 57 E4	0	(const CVector* pos) -> bool; 1.0 0x448900; loops safehouse garages (types 16..18, 24..32, 39..42, 45); called by CCarCtrl::PossiblyRemoveVehicle 0x141057460. Conf H
+CPhysical::GetHasCollidedWith	fn	115FB40	8B 41 78 C1 E8 1C A8 01	0	(CPhysical* this, CEntity* other) -> bool; 1.0 0x543540; scans m_apCollidedEntities array (+0x100) up to m_nNumCollisions (+0xF9). Conf H
+CTrain::pTrackNodes	global_ref	1144668	48 8D 1D ?? ?? ?? ?? BE 04 00 00 00 48 8B 3B	0	CTrainNode* [4] at 0x14572B058 (8 B each), 1.0 0xC38024; node = 10 B {i16 x,y,z (1/8 m), u16 railDist...}; read by FindClosestTrackNode sub_1413C2FA0 (track 0 loop) and CreateMissionTrain sub_1413C29E0 (node*10+6). Conf H; global=572B058
+CTrain::NumTrackNodes	global_ref	13C2FD9	8B 1D ?? ?? ?? ?? 85 DB 0F 8E ?? ?? ?? ?? F3 0F 10 31	0	int[4] at 0x14572B0B8 (+4 per track), 1.0 0xC38014; FindClosestTrackNode sub_1413C2FA0 loops 0..count of each track (B8,BC,C0,C4). Conf H; global=572B0B8

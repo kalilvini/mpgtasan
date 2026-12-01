@@ -1,0 +1,462 @@
+PASS CKeyGen::GetUppercaseKey [fn] current=1hit @0x114FA90 expect=0x114FA90 day1=1hit @0xFC6F20 steam=1hit @0x1150F20
+PASS CWeaponInfo::aWeaponInfo [global_ref] current=1hit @0x119BA66 expect=0x119BA66 day1=1hit @0x100F1B6 steam=1hit @0x119CEF6
+PASS CAudioEngine::IsMissionAudioSampleFinished [fn] current=1hit @0x1033B00 expect=0x1033B00 day1=1hit @0xEAF140 steam=1hit @0x1034F90
+SKIP CRunningScript::m_DoneDeathArrest [offset]
+PASS CPedGroups::RemoveGroup [fn] current=1hit @0x123CD80 expect=0x123CD80 day1=1hit @0x10B87B0 steam=1hit @0x123E210
+PASS CEntryExitManager::ms_visibleEntityList [global_ref] current=1hit @0x1089141 expect=0x1089141 day1=1hit @0xF02271 steam=1hit @0x108A5D1
+PASS CEntryExitManager::ms_numVisibleEntities [global_ref] current=1hit @0x1089130 expect=0x1089130 day1=1hit @0xF02260 steam=1hit @0x108A5C0
+PASS CEntryExitManager::ms_oldAreaCode [global_ref] current=1hit @0x108913A expect=0x108913A day1=1hit @0xF0226A steam=1hit @0x108A5CA
+PASS CBike::VehicleDamage [fn] current=1hit @0x1395AD0 expect=0x1395AD0 day1=1hit @0x12084C0 steam=1hit @0x1396F60
+PASS CAutomobile::VehicleDamage [fn] current=1hit @0x137C7C0 expect=0x137C7C0 day1=1hit @0x11EF670 steam=1hit @0x137DC50
+PASS CPlayerPed::SetWantedLevelNoDrop [fn] current=1hit @0x1254330 expect=0x1254330 day1=0hit steam=1hit @0x12557C0
+PASS AERadioTrackManager [global_ref] current=1hit @0x10129D6 expect=0x10129D6 day1=1hit @0xE8E856 steam=1hit @0x1013E66
+PASS AudioEngine [global_ref] current=1hit @0x1012A28 expect=0x1012A28 day1=1hit @0xE8E8A8 steam=1hit @0x1013EB8
+PASS CAudioEngine::ReportFrontendAudioEvent [fn] current=1hit @0x1006270 expect=0x1006270 day1=0hit steam=1hit @0x1007700
+PASS CAERadioTrackManager::StartRadio [fn] current=1hit @0x1012970 expect=0x1012970 day1=1hit @0xE8E7F0 steam=1hit @0x1013E00
+PASS CAERadioTrackManager::CheckForStationRetune.call [callsite] current=1hit @0x1011F0B expect=0x1011F0B day1=1hit @0xE8DD8B steam=1hit @0x101339B
+PASS CAEVehicleAudioEntity::PlayerCarSettings [global_ref] current=1hit @0x101EB37 expect=0x101EB37 day1=0hit steam=1hit @0x101FFC7
+PASS CPickups::WeaponForModel [fn] current=1hit @0x10A4C00 expect=0x10A4C00 day1=1hit @0xF1D810 steam=1hit @0x10A6090
+PASS CGarages::Save [fn] current=1hit @0x12B7D40 expect=0x12B7D40 day1=1hit @0x112B6B0 steam=1hit @0x12B91D0
+PASS CShopping::ms_bHasBought [global_ref] current=1hit @0x11013DB expect=0x11013DB day1=1hit @0xF795AB steam=1hit @0x110286B
+PASS CShopping::ms_keys [global_ref] current=1hit @0x1100D17 expect=0x1100D17 day1=1hit @0xF78EE7 steam=1hit @0x11021A7
+PASS CShopping::ms_numBuyableItems [global_ref] current=1hit @0x1100D10 expect=0x1100D10 day1=1hit @0xF78EE0 steam=1hit @0x11021A0
+PASS CCutsceneMgr::ms_cutsceneTimer [global_ref] current=1hit @0xFF7CC4 expect=0xFF7CC4 day1=1hit @0xE749AF steam=1hit @0xFF9154
+PASS CRunningScript::CollectParameters [fn] current=1hit @0x10B1AA0 expect=0x10B1AA0 day1=0hit steam=1hit @0x10B2F30
+SKIP CWorld::TestSphereAgainstWorld [missing]
+SKIP CCamera::TakeControl + TheCamera+0x958 (remote target) [missing]
+SKIP CTheScripts::bMiniGameInProgress [missing]
+SKIP CPlayerPed::m_pTargetedObject [offset]
+SKIP CPlayerPed::m_p3rdPersonMouseTarget [offset]
+SKIP CRunningScript::m_pBaseIP [offset]
+SKIP CRunningScript::m_NotFlag [offset]
+SKIP IMPEXPM::globals [offset]
+SKIP CPRACE::locals [offset]
+SKIP RYDER3::locals [offset]
+SKIP MissionRules::kSpots [offset]
+PASS CCamera::Find3rdPersonCamTargetVector [fn] current=1hit @0x1119960 expect=0x1119960 day1=1hit @0xF90F70 steam=1hit @0x111ADF0
+PASS CCamera::CamShake [fn] current=1hit @0x1118BB0 expect=0x1118BB0 day1=1hit @0xF90350 steam=1hit @0x111A040
+PASS CStats::IncrementStat [fn] current=1hit @0x11799D0 expect=0x11799D0 day1=1hit @0xFEE770 steam=1hit @0x117AE60
+PASS CPad::GetTarget [fn] current=1hit @0x115B070 expect=0x115B070 day1=0hit steam=1hit @0x115C500
+PASS CPad::GetWeapon [fn] current=1hit @0x115AAF0 expect=0x115AAF0 day1=0hit steam=1hit @0x115BF80
+PASS TheCamera [global_ref] current=1hit @0x111286C expect=0x111286C day1=1hit @0xF8A203 steam=1hit @0x1113CFC
+PASS TheCamera.m_nActiveCam [global_ref] current=1hit @0xFF7ED1 expect=0xFF7ED1 day1=0hit steam=1hit @0xFF9361
+PASS TheCamera.m_aCams[0].m_nMode [global_ref] current=1hit @0x13EDD2B expect=0x13EDD2B day1=1hit @0x125F0C2 steam=1hit @0x13EF1BB
+PASS TheCamera.m_bUseMouse3rdPerson [global_ref] current=1hit @0x115A626 expect=0x115A626 day1=0hit steam=1hit @0x115BAB6
+PASS TheCamera.m_fCamShakeForce [global_ref] current=1hit @0x1112CE8 expect=0x1112CE8 day1=1hit @0xF8A67F steam=1hit @0x1114178
+PASS TheCamera.m_fOrientation [global_ref] current=1hit @0x1361FEE expect=0x1361FEE day1=0hit steam=1hit @0x136347E
+PASS TheCamera.m_uiCamShakeStart [global_ref] current=1hit @0x1112CF2 expect=0x1112CF2 day1=1hit @0xF8A689 steam=1hit @0x1114182
+PASS TheCamera.m_PlayerWeaponMode [global_ref] current=1hit @0x124E3A7 expect=0x124E3A7 day1=0hit steam=1hit @0x124F837
+PASS TheCamera.m_vecAimingTargetCoors [global_ref] current=1hit @0x1360257 expect=0x1360257 day1=1hit @0x11D34CE steam=1hit @0x13616E7
+PASS CDraw::ms_fFOV [global_ref] current=1hit @0x1119977 expect=0x1119977 day1=1hit @0xF90F87 steam=1hit @0x111AE07
+PASS CDraw::ms_fAspectRatio [global_ref] current=1hit @0x11199CB expect=0x11199CB day1=1hit @0xF90FDB steam=1hit @0x111AE5B
+PASS CStats::StatTypesFloat [global_ref] current=1hit @0x1179A0E expect=0x1179A0E day1=1hit @0xFEE7AE steam=1hit @0x117AE9E
+PASS CStats::StatTypesInt [global_ref] current=1hit @0x1179A71 expect=0x1179A71 day1=1hit @0xFEE811 steam=1hit @0x117AF01
+SKIP CCam::m_nMode [offset]
+SKIP CCam::m_vecFront [offset]
+SKIP CCam::m_vecSource [offset]
+SKIP CCam::m_vecUp [offset]
+SKIP CPlayerPedData::m_fLookPitch [offset]
+PASS CCam::Process_AimWeapon [fn] current=1hit @0x1105C80 expect=0x1105C80 day1=0hit steam=1hit @0x1107110
+SKIP CPed::m_fCurrentRotation [offset]
+SKIP CPed::m_fAimingRotation [offset]
+SKIP CCamera+0x150 [missing]
+SKIP CCamera::m_f3rdPersonCHairMultX/Y [missing]
+SKIP CCam::m_fVerticalAngle/m_fHorizontalAngle/m_fFOV [missing]
+SKIP gCrossHair[0] [missing]
+SKIP CPostEffects::m_bNightVision/m_bInfraredVision [missing]
+SKIP CStats::bShowUpdateStats [missing]
+PASS CGame::Process [fn] current=1hit @0x1146380 expect=0x1146380 day1=0hit steam=1hit @0x1147810
+PASS Render2dStuff [fn] current=1hit @0x11507E0 expect=0x11507E0 day1=1hit @0xFC7ED0 steam=1hit @0x1151C70
+PASS CCutsceneMgr::LoadCutsceneData [fn] current=1hit @0xFF83D0 expect=0xFF83D0 day1=1hit @0xE74E30 steam=1hit @0xFF9860
+PASS CCutsceneMgr::Start [fn] current=1hit @0xFF6910 expect=0xFF6910 day1=0hit steam=1hit @0xFF7DA0
+PASS CCutsceneMgr::IsSkipPressed [fn] current=1hit @0xFF8A30 expect=0xFF8A30 day1=0hit steam=1hit @0xFF9EC0
+PASS CCutsceneMgr::ms_numCutsceneObjs [global_ref] current=1hit @0xFF5890 expect=0xFF5890 day1=1hit @0xE7245F steam=1hit @0xFF6D20
+PASS CCutsceneMgr::ms_pCutsceneObjects [global_ref] current=1hit @0xFF609B expect=0xFF609B day1=0hit steam=1hit @0xFF752B
+PASS CCutsceneMgr::ms_cutsceneOffset [global_ref] current=1hit @0xFF7B16 expect=0xFF7B16 day1=0hit steam=1hit @0xFF8FA6
+PASS CCutsceneMgr::ms_mode [global_ref] current=1hit @0xFF7B21 expect=0xFF7B21 day1=0hit steam=1hit @0xFF8FB1
+PASS CCutsceneMgr::FinishCutscene [fn] current=1hit @0xFF8230 expect=0xFF8230 day1=1hit @0xE74C90 steam=1hit @0xFF96C0
+PASS CCutsceneMgr::ms_finished [global_ref] current=1hit @0xFF8232 expect=0xFF8232 day1=1hit @0xE74C92 steam=1hit @0xFF96C2
+PASS CFile::Open [fn] current=1hit @0xADA8C0 expect=0xADA8C0 day1=0hit steam=1hit @0xADB500
+PASS CFile::Close [fn] current=1hit @0xADB7B0 expect=0xADB7B0 day1=1hit @0xA6D920 steam=1hit @0xADC3F0
+PASS CAnimManager::LoadAnimFile [fn] current=1hit @0xFF1380 expect=0xFF1380 day1=1hit @0xE6DF40 steam=1hit @0xFF2810
+PASS CCutsceneMgr::ms_numUeObjects [global_ref] current=1hit @0xFF5469 expect=0xFF5469 day1=1hit @0xE72049 steam=1hit @0xFF68F9
+PASS CCutsceneMgr::ms_ueObjects [global_ref] current=1hit @0xFF5486 expect=0xFF5486 day1=1hit @0xE72066 steam=1hit @0xFF6916
+PASS FName::FromString [fn] current=1hit @0x1A7C4C0 expect=0x1A7C4C0 day1=1hit @0x18FC440 steam=1hit @0x1A7D8B0
+PASS FName::NamePool [global_ref] current=1hit @0x1A7C539 expect=0x1A7C539 day1=1hit @0x18FC4B9 steam=1hit @0x1A7D929
+PASS FindPlayerPed [fn] current=1hit @0x116EF00 expect=0x116EF00 day1=1hit @0xFE3E50 steam=1hit @0x1170390
+PASS CStreaming::RequestModel [fn] current=1hit @0x12870D0 expect=0x12870D0 day1=0hit steam=1hit @0x1288560
+PASS CStreaming::LoadAllRequestedModels [fn] current=1hit @0x1288ED0 expect=0x1288ED0 day1=0hit steam=1hit @0x128A360
+PASS CStreaming::SetMissionDoesntRequireModel [fn] current=1hit @0x128B0F0 expect=0x128B0F0 day1=1hit @0x1100B90 steam=1hit @0x128C580
+PASS CWorld::Add [fn] current=1hit @0x1188640 expect=0x1188640 day1=0hit steam=1hit @0x1189AD0
+PASS CWorld::Remove [fn] current=1hit @0x1188690 expect=0x1188690 day1=0hit steam=1hit @0x1189B20
+PASS CEntity::UpdateRwFrame [fn] current=1hit @0x112E610 expect=0x112E610 day1=1hit @0xFA61F0 steam=1hit @0x112FAA0
+PASS CSprite::CalcScreenCoors [fn] current=1hit @0x1275EE0 expect=0x1275EE0 day1=1hit @0x10EBB50 steam=1hit @0x1277370
+PASS CWorld::Players [global_ref] current=1hit @0xFF61FD expect=0xFF61FD day1=0hit steam=1hit @0xFF768D
+PASS CWorld::PlayerInFocus [global_ref] current=1hit @0xFF6408 expect=0xFF6408 day1=0hit steam=1hit @0xFF7898
+PASS CTimer::m_snTimeInMilliseconds [global_ref] current=1hit @0x1004DB0 expect=0x1004DB0 day1=0hit steam=1hit @0x1006240
+PASS CTimer::ms_fTimeStep [global_ref] current=1hit @0x1060BF7 expect=0x1060BF7 day1=1hit @0xEDA605 steam=1hit @0x1062087
+PASS CPools::ms_pPedPool [global_ref] current=1hit @0x104CA66 expect=0x104CA66 day1=1hit @0xEC68D6 steam=1hit @0x104DEF6
+PASS CPools::ms_pVehiclePool [global_ref] current=1hit @0x1052932 expect=0x1052932 day1=1hit @0xECC65F steam=1hit @0x1053DC2
+PASS CPools::ms_pObjectPool [global_ref] current=1hit @0x10B9993 expect=0x10B9993 day1=1hit @0xF31C23 steam=1hit @0x10BAE23
+PASS CModelInfo::ms_modelInfoPtrs [global_ref] current=1hit @0x100E2D1 expect=0x100E2D1 day1=3hit steam=1hit @0x100F761
+PASS CStreaming::ms_aInfoForModel [global_ref] current=1hit @0x128AF9A expect=0x128AF9A day1=0hit steam=1hit @0x128C42A
+PASS CEntryExitManager::mp_poolEntryExits [global_ref] current=1hit @0x10858E4 expect=0x10858E4 day1=1hit @0xEFEB74 steam=1hit @0x1086D74
+PASS CRunningScript::CommandGroupAbove2699 [fn] current=1hit @0x10D20D0 expect=0x10D20D0 day1=1hit @0xF4A250 steam=1hit @0x10D3560
+PASS CAnimManager::ms_aAnimations [global_ref] current=1hit @0xFEA058 expect=0xFEA058 day1=1hit @0xE66C88 steam=1hit @0xFEB4E8
+PASS CAnimManager::ms_aAnimBlocks [global_ref] current=1hit @0x643AC0 expect=0x643AC0 day1=1hit @0x5CAAF0 steam=1hit @0x643AC0
+PASS CAnimManager::ms_numAnimBlocks [global_ref] current=1hit @0xFEFB20 expect=0xFEFB20 day1=1hit @0xE6C710 steam=1hit @0xFF0FB0
+PASS CAnimManager::ms_numAnimations [global_ref] current=1hit @0xFF1580 expect=0xFF1580 day1=1hit @0xE6E140 steam=1hit @0xFF2A10
+PASS CTheScripts::LocalVariablesForCurrentMission [global_ref] current=1hit @0x10B1EEF expect=0x10B1EEF day1=0hit steam=1hit @0x10B337F
+PASS CPad::DisablePlayerControls[0] [global_ref] current=1hit @0x116F3E2 expect=0x116F3E2 day1=1hit @0xFE4322 steam=1hit @0x1170872
+PASS CMessages::AddMessage [fn] current=1hit @0x13765D0 expect=0x13765D0 day1=0hit steam=1hit @0x1377A60
+PASS CMessages::AddMessageJumpQ [fn] current=1hit @0x1376490 expect=0x1376490 day1=0hit steam=1hit @0x1377920
+PASS CMessages::AddBigMessageQ [fn] current=1hit @0x1376730 expect=0x1376730 day1=0hit steam=1hit @0x1377BC0
+PASS CMessages::ClearSmallMessagesOnly [global_ref] current=1hit @0x1089270 expect=0x1089270 day1=1hit @0xF023AB steam=1hit @0x108A700
+PASS CHud::SetHelpMessage [fn] current=1hit @0x11B0B30 expect=0x11B0B30 day1=1hit @0x102B110 steam=1hit @0x11B1FC0
+PASS CText::Get [fn] current=1hit @0x1377B40 expect=0x1377B40 day1=1hit @0x11EABF0 steam=1hit @0x1378FD0
+PASS CAudioEngine::PreloadMissionAudio [fn] current=1hit @0x1016E40 expect=0x1016E40 day1=0hit steam=1hit @0x10182D0
+PASS CAudioEngine::PlayLoadedMissionAudio [fn] current=1hit @0x1017130 expect=0x1017130 day1=0hit steam=1hit @0x10185C0
+PASS CAudioEngine::ClearMissionAudio [fn] current=1hit @0x10174F0 expect=0x10174F0 day1=1hit @0xE92B64 steam=1hit @0x1018980
+PASS CAudioEngine::SetMissionAudioTarget [fn] current=1hit @0x1017630 expect=0x1017630 day1=0hit steam=1hit @0x1018AC0
+PASS CAudioEngine::GetMissionAudioLoadingStatus [fn] current=1hit @0x1033AC0 expect=0x1033AC0 day1=0hit steam=1hit @0x1034F50
+PASS CAudioEngine [global_ref] current=1hit @0x10E067F expect=0x10E067F day1=0hit steam=1hit @0x10E1B0F
+PASS CRadar::ms_RadarTrace [global_ref] current=1hit @0x11C302D expect=0x11C302D day1=1hit @0x103E5FD steam=1hit @0x11C44BD
+PASS CStats::LastMissionPassedName [global_ref] current=1hit @0x10DABC2 expect=0x10DABC2 day1=1hit @0xF52E52 steam=1hit @0x10DC052
+PASS CObject::ObjectDamage [fn] current=1hit @0x12142F0 expect=0x12142F0 day1=1hit @0x108F550 steam=1hit @0x1215780
+PASS CCamera::Fade [fn] current=1hit @0x1118D30 expect=0x1118D30 day1=0hit steam=1hit @0x111A1C0
+PASS CTheScripts::bFadeOutScript [global_ref] current=1hit @0x10D55A6 expect=0x10D55A6 day1=1hit @0xF4D927 steam=1hit @0x10D6A36
+PASS TheCamera.m_bWideScreenBorder [global_ref] current=1hit @0x10D8BE9 expect=0x10D8BE9 day1=1hit @0xF50E81 steam=1hit @0x10DA079
+SKIP CCamera::m_bFading [offset]
+SKIP CCamera::m_fFadeAlpha [offset]
+SKIP CCamera::m_fFadeDuration [offset]
+SKIP CCamera::m_nFadeInOutFlag [offset]
+PASS CTheScripts::HighlightImportantArea [fn] current=1hit @0x10E5770 expect=0x10E5770 day1=1hit @0xF5D6F0 steam=1hit @0x10E6C00
+PASS C3dMarkers::PlaceMarkerSet [fn] current=1hit @0x12816B0 expect=0x12816B0 day1=0hit steam=1hit @0x1282B40
+PASS C3dMarkers::PlaceMarker [fn] current=1hit @0x1280600 expect=0x1280600 day1=0hit steam=1hit @0x1281A90
+PASS CTheScripts::DrawSphere.PlaceMarkerSet.call [callsite] current=1hit @0x10DF24C expect=0x10DF24C day1=0hit steam=1hit @0x10E06DC
+PASS CCheckpoint::Render [fn] current=1hit @0x12817A0 expect=0x12817A0 day1=0hit steam=1hit @0x1282C30
+PASS CCheckpoints::Render [fn] current=1hit @0x12825B0 expect=0x12825B0 day1=1hit @0x10F8270 steam=1hit @0x1283A40
+PASS CCheckpoints::m_aCheckpnts [global_ref] current=1hit @0x12825C2 expect=0x12825C2 day1=1hit @0x10F8282 steam=1hit @0x1283A52
+SKIP CCheckpoint::m_nType [offset]
+SKIP CCheckpoint::m_vecPosition [offset]
+SKIP CCheckpoint::m_vecDirection [offset]
+SKIP CCheckpoint::m_fSize [offset]
+PASS CWorld::ClearExcitingStuffFromArea [fn] current=1hit @0x1192550 expect=0x1192550 day1=0hit steam=1hit @0x11939E0
+PASS CTheScripts::ClearArea.ClearExcitingStuffFromArea.call [callsite] current=1hit @0x10DEF1E expect=0x10DEF1E day1=0hit steam=1hit @0x10E03AE
+PASS CRadar::Draw3dMarkers.IsPlayerOnAMission [insn] current=1hit @0x11C25FF expect=0x11C25FF day1=0hit steam=1hit @0x11C3A8F
+PASS CRadar::DrawCoordBlip.IsPlayerOnAMission [insn] current=1hit @0x11C49B2 expect=0x11C49B2 day1=1hit @0x103FB88 steam=1hit @0x11C5E42
+PASS CTheScripts::OpcodeGroup3 [fn] current=1hit @0x10D4BF0 expect=0x10D4BF0 day1=1hit @0xF4D010 steam=1hit @0x10D6080
+PASS CTheScripts::OpcodeGroup6 [fn] current=1hit @0x10D8600 expect=0x10D8600 day1=1hit @0xF508E0 steam=1hit @0x10D9A90
+PASS C3dMarkers::m_aMarkerArray [global_ref] current=1hit @0x1280710 expect=0x1280710 day1=1hit @0x10F64E4 steam=1hit @0x1281BA0
+PASS CText::MissionName [global_ref] current=1hit @0x1377BCB expect=0x1377BCB day1=1hit @0x11EAC7B steam=1hit @0x137905B
+PASS CRunningScript::UpdateCompareFlag [fn] current=1hit @0x10E2020 expect=0x10E2020 day1=1hit @0xF5A170 steam=1hit @0x10E34B0
+PASS CPed::OurPedCanSeeThisEntity [fn] current=1hit @0x121AB80 expect=0x121AB80 day1=0hit steam=1hit @0x121C010
+PASS CWanted::MaximumWantedLevel [global_ref] current=1hit @0x107CE0D expect=0x107CE0D day1=1hit @0xEF686D steam=1hit @0x107E29D
+PASS CPopulation::PedDensityMultiplier [global_ref] current=1hit @0xFF5214 expect=0xFF5214 day1=1hit @0xE71DF4 steam=1hit @0xFF66A4
+PASS CCarCtrl::CarDensityMultiplier [global_ref] current=1hit @0xFF521A expect=0xFF521A day1=1hit @0xE71DFA steam=1hit @0xFF66AA
+PASS CTheScripts::UsedObjectArray.model [global_ref] current=1hit @0x10B2E92 expect=0x10B2E92 day1=1hit @0xF2B202 steam=1hit @0x10B4322
+PASS CPad::Pad0 [global_ref] current=1hit @0xFF6275 expect=0xFF6275 day1=0hit steam=1hit @0xFF7705
+PASS CRunningScript::Process.CommandCall [insn] current=1hit @0x10B543C expect=0x10B543C day1=1hit @0xF2D84C steam=1hit @0x10B68CC
+PASS CGameLogic::IsCoopGameGoingOn [fn] current=1hit @0x108AC00 expect=0x108AC00 day1=1hit @0xF03BD0 steam=1hit @0x108C090
+PASS CCarCtrl::CreateCarForScript [fn] current=1hit @0x1056870 expect=0x1056870 day1=1hit @0xED02E0 steam=1hit @0x1057D00
+PASS CTheScripts::ClearSpaceForMissionEntity [fn] current=1hit @0x10E4B90 expect=0x10E4B90 day1=0hit steam=1hit @0x10E6020
+PASS CCheat::ApplyCheat [fn] current=1hit @0x107FBC0 expect=0x107FBC0 day1=0hit steam=1hit @0x1081050
+PASS CCheat::AddToCheatString.call [callsite] current=1hit @0x107BF5F expect=0x107BF5F day1=0hit steam=1hit @0x107D3EF
+PASS CAnimBlendAssociation::SetCurrentTime [fn] current=1hit @0xFEA900 expect=0xFEA900 day1=1hit @0xE67500 steam=1hit @0xFEBD90
+PASS CAnimManager::GetAnimationBlockIndex [fn] current=1hit @0xFEFB10 expect=0xFEFB10 day1=0hit steam=1hit @0xFF0FA0
+PASS CAnimManager::BlendAnimation(hier) [fn] current=1hit @0xFF09B0 expect=0xFF09B0 day1=0hit steam=1hit @0xFF1E40
+PASS CAnimManager::BlendAnimation [fn] current=1hit @0xFF0C20 expect=0xFF0C20 day1=1hit @0xE6D7E0 steam=1hit @0xFF20B0
+PASS CAnimManager::AddAnimation(group,id) [fn] current=1hit @0xFEFD00 expect=0xFEFD00 day1=1hit @0xE6C8F0 steam=1hit @0xFF1190
+PASS CStreaming::RequestSpecialModel [fn] current=1hit @0x128B170 expect=0x128B170 day1=0hit steam=1hit @0x128C600
+PASS CTaskManager::FindActiveTaskByType [fn] current=1hit @0x1358950 expect=0x1358950 day1=1hit @0x11CBF10 steam=1hit @0x1359DE0
+PASS CPed::SetMoveAnim [fn] current=1hit @0x121AD40 expect=0x121AD40 day1=0hit steam=1hit @0x121C1D0
+PASS CPed::CanBeDeleted [fn] current=1hit @0x1220970 expect=0x1220970 day1=0hit steam=1hit @0x1221E00
+PASS CEntity::GetIsOnScreen [fn] current=1hit @0x1130980 expect=0x1130980 day1=1hit @0xFA8730 steam=1hit @0x1131E10
+PASS CPopulation::AddToPopulation [fn] current=1hit @0x125BA20 expect=0x125BA20 day1=0hit steam=1hit @0x125CEB0
+PASS CPopulation::ManagePed [fn] current=1hit @0x1259D90 expect=0x1259D90 day1=0hit steam=1hit @0x125B220
+PASS CCarCtrl::PossiblyRemoveVehicle [fn] current=1hit @0x1057460 expect=0x1057460 day1=0hit steam=1hit @0x10588F0
+PASS CCarGenerator::Process [fn] current=1hit @0x10FD710 expect=0x10FD710 day1=1hit @0xF75850 steam=1hit @0x10FEBA0
+PASS CCarCtrl::GenerateRandomCars [fn] current=1hit @0x10AC440 expect=0x10AC440 day1=0hit steam=1hit @0x10AD8D0
+PASS CPopulation::m_CountDownToPedsAtStart [global_ref] current=1hit @0x1259801 expect=0x1259801 day1=1hit @0x10D5AA1 steam=1hit @0x125AC91
+PASS CCarCtrl::CountDownToCarsAtStart [global_ref] current=1hit @0x1147224 expect=0x1147224 day1=1hit @0xFBE586 steam=1hit @0x11486B4
+PASS CPopulation::PopulateInterior.call [callsite] current=1hit @0x1087B91 expect=0x1087B91 day1=1hit @0xF00FC1 steam=1hit @0x1089021
+PASS InteriorGroup_c::SetupPeds0 [fn] current=1hit @0x1200310 expect=0x1200310 day1=1hit @0x107BC20 steam=1hit @0x12017A0
+PASS InteriorGroup_c::SetupPeds1 [fn] current=1hit @0x12007D0 expect=0x12007D0 day1=0hit steam=1hit @0x1201C60
+PASS CPlayerPed::ProcessControl [fn] current=1hit @0x124D660 expect=0x124D660 day1=1hit @0x10C99D0 steam=1hit @0x124EAF0
+PASS CClothes::RebuildPlayer [fn] current=1hit @0x1039940 expect=0x1039940 day1=0hit steam=1hit @0x103ADD0
+PASS CWorld::FindGroundZFor3DCoord [fn] current=1hit @0x1190630 expect=0x1190630 day1=0hit steam=1hit @0x1191AC0
+PASS CPedGroups::ms_groups [global_ref] current=1hit @0x10C9D49 expect=0x10C9D49 day1=1hit @0xF41F98 steam=1hit @0x10CB1D9
+PASS CPedGroups::ms_activeGroups [global_ref] current=1hit @0x10B8FE8 expect=0x10B8FE8 day1=1hit @0xF31298 steam=1hit @0x10BA478
+PASS Gameface::Singleton [global_ref] current=1hit @0xACEF7E expect=0xACEF7E day1=0hit steam=1hit @0xACEF7E
+PASS CPad::Getter_1155970 [fn] current=1hit @0x1155970 expect=0x1155970 day1=0hit steam=1hit @0x1156E00
+PASS CPad::Getter_1155D40 [fn] current=1hit @0x1155D40 expect=0x1155D40 day1=0hit steam=1hit @0x11571D0
+PASS CPad::Getter_1155F00 [global_ref] current=1hit @0x1156326 expect=0x1156326 day1=1hit @0xFCBC56 steam=1hit @0x11577B6
+PASS CPad::Getter_1155FF0 [global_ref] current=1hit @0x115633E expect=0x115633E day1=1hit @0xFCBC6E steam=1hit @0x11577CE
+PASS CPad::Getter_1156520 [global_ref] current=1hit @0x110846B expect=0x110846B day1=0hit steam=1hit @0x11098FB
+PASS CPad::Getter_1156640 [global_ref] current=1hit @0x1108482 expect=0x1108482 day1=0hit steam=1hit @0x1109912
+PASS CPad::Getter_1156760 [global_ref] current=1hit @0x1103747 expect=0x1103747 day1=1hit @0xF7B824 steam=1hit @0x1104BD7
+PASS CPad::Getter_1156930 [global_ref] current=1hit @0x1103765 expect=0x1103765 day1=1hit @0xF7B842 steam=1hit @0x1104BF5
+PASS CPad::Getter_1156B00 [global_ref] current=1hit @0x13B05C7 expect=0x13B05C7 day1=0hit steam=1hit @0x13B1A57
+PASS CPad::Getter_1156C20 [global_ref] current=1hit @0x13B05D3 expect=0x13B05D3 day1=0hit steam=1hit @0x13B1A63
+PASS CPad::Getter_1156D40 [fn] current=1hit @0x1156D40 expect=0x1156D40 day1=0hit steam=1hit @0x11581D0
+PASS CPad::Getter_1156FB0 [fn] current=1hit @0x1156FB0 expect=0x1156FB0 day1=0hit steam=1hit @0x1158440
+PASS CPad::Getter_1157130 [global_ref] current=1hit @0x1103D27 expect=0x1103D27 day1=1hit @0xF7BE07 steam=1hit @0x11051B7
+PASS CPad::Getter_11572B0 [fn] current=1hit @0x11572B0 expect=0x11572B0 day1=0hit steam=1hit @0x1158740
+PASS CPad::Getter_1157420 [fn] current=1hit @0x1157420 expect=0x1157420 day1=0hit steam=1hit @0x11588B0
+PASS CPad::Getter_11579D0 [fn] current=1hit @0x11579D0 expect=0x11579D0 day1=0hit steam=1hit @0x1158E60
+PASS CPad::Getter_1157A50 [fn] current=1hit @0x1157A50 expect=0x1157A50 day1=0hit steam=1hit @0x1158EE0
+PASS CPad::Getter_1157BB0 [fn] current=1hit @0x1157BB0 expect=0x1157BB0 day1=0hit steam=1hit @0x1159040
+PASS CPad::Getter_1157BE0 [fn] current=1hit @0x1157BE0 expect=0x1157BE0 day1=0hit steam=1hit @0x1159070
+PASS CPad::Getter_1157F50 [global_ref] current=1hit @0x101F9AA expect=0x101F9AA day1=1hit @0xE9B68A steam=1hit @0x1020E3A
+PASS CPad::Getter_1158230 [fn] current=1hit @0x1158230 expect=0x1158230 day1=0hit steam=1hit @0x11596C0
+PASS CPad::Getter_11584C0 [fn] current=1hit @0x11584C0 expect=0x11584C0 day1=0hit steam=1hit @0x1159950
+PASS CPad::Getter_1158760 [fn] current=1hit @0x1158760 expect=0x1158760 day1=0hit steam=1hit @0x1159BF0
+PASS CPad::Getter_1158830 [global_ref] current=1hit @0x101F99E expect=0x101F99E day1=1hit @0xE9B67E steam=1hit @0x1020E2E
+PASS CPad::Getter_1158B80 [fn] current=1hit @0x1158B80 expect=0x1158B80 day1=0hit steam=1hit @0x115A010
+PASS CPad::Getter_1158BE0 [fn] current=1hit @0x1158BE0 expect=0x1158BE0 day1=0hit steam=1hit @0x115A070
+PASS CPad::Getter_1158C50 [fn] current=1hit @0x1158C50 expect=0x1158C50 day1=0hit steam=1hit @0x115A0E0
+PASS CPad::Getter_1158D50 [fn] current=1hit @0x1158D50 expect=0x1158D50 day1=0hit steam=1hit @0x115A1E0
+PASS CPad::Getter_1158E30 [fn] current=1hit @0x1158E30 expect=0x1158E30 day1=1hit @0xFCDE70 steam=1hit @0x115A2C0
+PASS CPad::Getter_1158F30 [fn] current=1hit @0x1158F30 expect=0x1158F30 day1=0hit steam=1hit @0x115A3C0
+PASS CPad::Getter_1158F80 [fn] current=1hit @0x1158F80 expect=0x1158F80 day1=0hit steam=1hit @0x115A410
+PASS CPad::Getter_11590B0 [fn] current=1hit @0x11590B0 expect=0x11590B0 day1=0hit steam=1hit @0x115A540
+PASS CPad::Getter_1159180 [fn] current=1hit @0x1159180 expect=0x1159180 day1=0hit steam=1hit @0x115A610
+PASS CPad::Getter_1159640 [global_ref] current=1hit @0x110C22E expect=0x110C22E day1=1hit @0xF83EEE steam=1hit @0x110D6BE
+PASS CPad::Getter_1159720 [global_ref] current=1hit @0x110C21F expect=0x110C21F day1=1hit @0xF83EDF steam=1hit @0x110D6AF
+PASS CPad::Getter_115AE40 [fn] current=1hit @0x115AE40 expect=0x115AE40 day1=0hit steam=1hit @0x115C2D0
+PASS CPad::Getter_115B2D0 [fn] current=1hit @0x115B2D0 expect=0x115B2D0 day1=0hit steam=1hit @0x115C760
+PASS CPad::Getter_115BCA0 [fn] current=1hit @0x115BCA0 expect=0x115BCA0 day1=1hit @0xFD15B0 steam=1hit @0x115D130
+PASS CPad::Getter_1159800 [fn] current=1hit @0x1159800 expect=0x1159800 day1=0hit steam=1hit @0x115AC90
+PASS CPedIntelligence::SetTaskDuckSecondary [fn] current=1hit @0x12487B0 expect=0x12487B0 day1=1hit @0x10C4270 steam=1hit @0x1249C40
+PASS CPedIntelligence::ClearTaskDuckSecondary [fn] current=1hit @0x12488D0 expect=0x12488D0 day1=1hit @0x10C4380 steam=1hit @0x1249D60
+PASS CPedIntelligence::GetTaskJetPack [fn] current=1hit @0x1248530 expect=0x1248530 day1=1hit @0x10C3FF0 steam=1hit @0x12499C0
+PASS CVehicle::DoDriveByShootings [fn] current=1hit @0x13DB790 expect=0x13DB790 day1=0hit steam=1hit @0x13DCC20
+PASS CPad::Getter_11575D0 [fn] current=1hit @0x11575D0 expect=0x11575D0 day1=0hit steam=1hit @0x1158A60
+PASS CTimer::ms_fTimeScale [global_ref] current=1hit @0x118553F expect=0x118553F day1=0hit steam=1hit @0x11869CF
+PASS CEntryExitManager::ms_exitEnterState [global_ref] current=1hit @0x10812C6 expect=0x10812C6 day1=1hit @0xEFA6D6 steam=1hit @0x1082756
+PASS CTaskSimpleUseGun::SetPedPosition [fn] current=1hit @0x12E3420 expect=0x12E3420 day1=1hit @0x11581F0 steam=1hit @0x12E48B0
+PASS CWeapon::Fire [fn] current=1hit @0x13ECCE0 expect=0x13ECCE0 day1=0hit steam=1hit @0x13EE170
+PASS CWeapon::DoBulletImpact [fn] current=1hit @0x13F0210 expect=0x13F0210 day1=1hit @0x1261320 steam=1hit @0x13F16A0
+PASS CWorld::ProcessLineOfSight [fn] current=1hit @0x1189960 expect=0x1189960 day1=1hit @0xFFFB80 steam=1hit @0x118ADF0
+PASS Fx_c::TriggerGunshot [fn] current=1hit @0xAE76B0 expect=0xAE76B0 day1=0hit steam=1hit @0xAE82F0
+PASS CAEPedWeaponAudioEntity::WeaponFire [fn] current=1hit @0x102D890 expect=0x102D890 day1=0hit steam=1hit @0x102ED20
+PASS CBulletTraces::AddTrace [fn] current=1hit @0x13EFB50 expect=0x13EFB50 day1=1hit @0x1260C70 steam=1hit @0x13F0FE0
+PASS CVehicle::FireFixedMachineGuns_Call1 [callsite] current=1hit @0x13D8B8B expect=0x13D8B8B day1=0hit steam=1hit @0x13DA01B
+PASS CVehicle::FireFixedMachineGuns_Call2 [callsite] current=1hit @0x13D8D09 expect=0x13D8D09 day1=0hit steam=1hit @0x13DA199
+PASS CTheScripts::RemoveThisPed.call [callsite] current=1hit @0x10B67CA expect=0x10B67CA day1=2hit steam=1hit @0x10B7C5A
+PASS CPad::AimAction [global_ref] current=1hit @0x11585AB expect=0x11585AB day1=1hit @0xFCD7FB steam=1hit @0x1159A3B
+PASS CPad::HidDeviceIndex [global_ref] current=1hit @0x115B104 expect=0x115B104 day1=0hit steam=1hit @0x115C594
+PASS CPad::HidDevices [global_ref] current=1hit @0x115B110 expect=0x115B110 day1=0hit steam=1hit @0x115C5A0
+PASS CPad::AimHeldTimer [global_ref] current=1hit @0x135FB12 expect=0x135FB12 day1=1hit @0x11D2E6C steam=1hit @0x1360FA2
+PASS CPedIntelligence::GetTaskUseGun [fn] current=1hit @0x12482B0 expect=0x12482B0 day1=1hit @0x10C3D70 steam=1hit @0x1249740
+PASS CTaskSimpleUseGun::ControlGun [fn] current=1hit @0x12DF620 expect=0x12DF620 day1=1hit @0x11540B0 steam=1hit @0x12E0AB0
+PASS CPedIntelligence::FlushImmediately [fn] current=1hit @0x1248B50 expect=0x1248B50 day1=1hit @0x10C45F0 steam=1hit @0x1249FE0
+PASS CPed::SetCharCreatedBy [fn] current=1hit @0x1219460 expect=0x1219460 day1=0hit steam=1hit @0x121A8F0
+PASS CGangWars::TellGangMembersTo [fn] current=1hit @0x108E5D0 expect=0x108E5D0 day1=1hit @0xF07640 steam=1hit @0x108FA60
+PASS CPopulation::UpdatePedCount [fn] current=1hit @0x1260080 expect=0x1260080 day1=0hit steam=1hit @0x1261510
+PASS CPlayerPed::MakeThisPedJoinOurGroup [fn] current=1hit @0x1255D50 expect=0x1255D50 day1=0hit steam=1hit @0x12571E0
+PASS CPlayerPed::ProcessGroupBehaviour [fn] current=1hit @0x1254C30 expect=0x1254C30 day1=0hit steam=1hit @0x12560C0
+PASS CControls::IsActionDown [fn] current=1hit @0x11CF200 expect=0x11CF200 day1=0hit steam=1hit @0x11D0690
+PASS CGameLogic::RestorePlayerStuffDuringResurrection [fn] current=1hit @0x108AD70 expect=0x108AD70 day1=1hit @0xF03DE0 steam=1hit @0x108C200
+PASS CVehicleModelInfo::ms_compsToUse [global_ref] current=1hit @0x120CBD2 expect=0x120CBD2 day1=1hit @0x1088932 steam=1hit @0x120E062
+PASS CGarages::IsPointWithinHideOutGarage [fn] current=1hit @0x109B160 expect=0x109B160 day1=1hit @0xF14230 steam=1hit @0x109C5F0
+PASS CPhysical::GetHasCollidedWith [fn] current=1hit @0x115FB40 expect=0x115FB40 day1=0hit steam=1hit @0x1160FD0
+PASS CTrain::pTrackNodes [global_ref] current=1hit @0x1144668 expect=0x1144668 day1=1hit @0xFBBAC8 steam=1hit @0x1145AF8
+PASS CTrain::NumTrackNodes [global_ref] current=1hit @0x13C2FD9 expect=0x13C2FD9 day1=1hit @0x1234009 steam=1hit @0x13C4469
+PASS CGangWars::m_fProvocation [global_ref] current=1hit @0x1083F37 expect=0x1083F37 day1=1hit @0xEFD257 steam=1hit @0x10853C7
+PASS CGangWars::State [global_ref] current=1hit @0x108D2C4 expect=0x108D2C4 day1=1hit @0xF06334 steam=1hit @0x108E754
+PASS CGangWars::State2 [global_ref] current=1hit @0x108D2CD expect=0x108D2CD day1=1hit @0xF0633D steam=1hit @0x108E75D
+PASS CGangWars::bGangWarsActive [global_ref] current=1hit @0x108D945 expect=0x108D945 day1=1hit @0xF069B5 steam=1hit @0x108EDD5
+PASS CGangWars::bTrainingMission [global_ref] current=1hit @0x108D216 expect=0x108D216 day1=1hit @0xF06286 steam=1hit @0x108E6A6
+PASS CGangWars::pZoneInfoToFightOver [global_ref] current=1hit @0x108D24C expect=0x108D24C day1=1hit @0xF062BC steam=1hit @0x108E6DC
+PASS CGangWars::pZoneToFightOver [global_ref] current=1hit @0x108D2DA expect=0x108D2DA day1=1hit @0xF0634A steam=1hit @0x108E76A
+PASS CGangWars::GangRatingWithWhat [global_ref] current=1hit @0x108D22E expect=0x108D22E day1=1hit @0xF0629E steam=1hit @0x108E6BE
+PASS CGangWars::GangWarFightingGoingOn [fn] current=1hit @0x108D2C0 expect=0x108D2C0 day1=1hit @0xF06330 steam=1hit @0x108E750
+PASS CGangWars::EndGangWar [fn] current=1hit @0x108E540 expect=0x108E540 day1=1hit @0xF075B0 steam=1hit @0x108F9D0
+PASS CTheZones::FillZonesWithGangColours [fn] current=1hit @0x1194960 expect=0x1194960 day1=0hit steam=1hit @0x1195DF0
+PASS CTheZones::NavigationZoneArray [global_ref] current=1hit @0x1194852 expect=0x1194852 day1=1hit @0x100A4B2 steam=1hit @0x1195CE2
+PASS CTheZones::TotalNumberOfNavigationZones [global_ref] current=1hit @0x1194883 expect=0x1194883 day1=1hit @0x100A4E3 steam=1hit @0x1195D13
+PASS CGangWars::GangWarFightingGoingOn.crime_call [callsite] current=1hit @0x1154E24 expect=0x1154E24 day1=0hit steam=1hit @0x11562B4
+PASS CGarage::SlideDoorOpen [fn] current=1hit @0x1094B30 expect=0x1094B30 day1=0hit steam=1hit @0x1095FC0
+PASS CGarage::SlideDoorClosed [fn] current=1hit @0x1094E60 expect=0x1094E60 day1=0hit steam=1hit @0x10962F0
+PASS CGarage::CalcDistToGarageRectangleSquared [fn] current=1hit @0x1099C10 expect=0x1099C10 day1=1hit @0xF12CF0 steam=1hit @0x109B0A0
+PASS CTagManager::SetAlphaInArea [fn] current=1hit @0x1102B40 expect=0x1102B40 day1=1hit @0xF7AC20 steam=1hit @0x1103FD0
+PASS CPopulation::RemoveAllRandomPeds.call [callsite] current=1hit @0x1086A3A expect=0x1086A3A day1=0hit steam=1hit @0x1087ECA
+PASS CPopulation::GeneratePedsAtAttractors.call [callsite] current=1hit @0x1259A95 expect=0x1259A95 day1=1hit @0x10D5D3D steam=1hit @0x125AF25
+PASS CPopulation::AddToPopulation.IsPositionClearForPed.call [callsite] current=1hit @0x125C388 expect=0x125C388 day1=0hit steam=1hit @0x125D818
+PASS CTask::operator new [fn] current=1hit @0x12D1990 expect=0x12D1990 day1=0hit steam=1hit @0x12D2E20
+PASS CTaskComplexGoPickUpEntity::ctor [fn] current=1hit @0x136FEE0 expect=0x136FEE0 day1=1hit @0x11E31D0 steam=1hit @0x1371370
+PASS CEventGroup::Add [fn] current=1hit @0x1196A90 expect=0x1196A90 day1=1hit @0x100A8A0 steam=1hit @0x1197F20
+PASS CEventScriptCommand::vtable [global_ref] current=1hit @0x116CBB8 expect=0x116CBB8 day1=0hit steam=1hit @0x116E048
+PASS CWeapon::TakePhotograph.call [callsite] current=1hit @0x13ED213 expect=0x13ED213 day1=0hit steam=1hit @0x13EE6A3
+PASS CPickups::WeaponForModel [fn] current=1hit @0x10A4C00 expect=0x10A4C00 day1=1hit @0xF1D810 steam=1hit @0x10A6090
+PASS CGarages::Save [fn] current=1hit @0x12B7D40 expect=0x12B7D40 day1=1hit @0x112B6B0 steam=1hit @0x12B91D0
+PASS CShopping::ms_bHasBought [global_ref] current=1hit @0x11013DB expect=0x11013DB day1=1hit @0xF795AB steam=1hit @0x110286B
+PASS CShopping::ms_keys [global_ref] current=1hit @0x1100D17 expect=0x1100D17 day1=1hit @0xF78EE7 steam=1hit @0x11021A7
+PASS CShopping::ms_numBuyableItems [global_ref] current=1hit @0x1100D10 expect=0x1100D10 day1=1hit @0xF78EE0 steam=1hit @0x11021A0
+PASS CVehicle::CanVehicleBeDamaged [fn] current=1hit @0x13C8090 expect=0x13C8090 day1=0hit steam=1hit @0x13C9520
+PASS InteriorManager_c::m_ObjectCount [global_ref] current=1hit @0x11FB8F9 expect=0x11FB8F9 day1=0hit steam=1hit @0x11FCD89
+PASS CAEAudioHardware::GetTrackPlayTime [fn] current=1hit @0x1001450 expect=0x1001450 day1=0hit steam=1hit @0x10028E0
+PASS CAEAudioHardware::GetBeatInfo.GetTrackPlayTime.call [callsite] current=1hit @0x1001A16 expect=0x1001A16 day1=1hit @0xE7DE56 steam=1hit @0x1002EA6
+PASS CEntity::CreateRwObject [fn] current=1hit @0x112DF90 expect=0x112DF90 day1=1hit @0xFA5B70 steam=1hit @0x112F420
+SKIP CPad::NewState/NewMouseControllerState [missing]
+SKIP CCamera::PoolTransitionPose [missing]
+SKIP POOL2::kOurCue [offset]
+SKIP POOL2::kTheirCue [offset]
+SKIP POOL2::kOpponent [offset]
+SKIP POOL2::kTwoPlayers [offset]
+SKIP POOL2::kTurn [offset]
+SKIP POOL2::kTable [offset]
+PASS CTheScripts::ScriptSpace [global_ref] current=1hit @0x10B2419 expect=0x10B2419 day1=0hit steam=1hit @0x10B38A9
+PASS CTheScripts::ScriptParams [global_ref] current=1hit @0x10B565A expect=0x10B565A day1=1hit @0xF2DA72 steam=1hit @0x10B6AEA
+PASS CTheScripts::pActiveScripts [global_ref] current=1hit @0xFFC2A5 expect=0xFFC2A5 day1=0hit steam=1hit @0xFFD735
+PASS CTheScripts::pIdleScripts [global_ref] current=1hit @0x10B4750 expect=0x10B4750 day1=1hit @0xF2CACD steam=1hit @0x10B5BE0
+PASS CTheScripts::MissionCleanUp [global_ref] current=1hit @0x10AFFDE expect=0x10AFFDE day1=1hit @0xF2853E steam=1hit @0x10B146E
+PASS CTheScripts::StartNewScript [fn] current=1hit @0x10B46F0 expect=0x10B46F0 day1=0hit steam=1hit @0x10B5B80
+PASS COnscreenTimer::Init [fn] current=1hit @0x11857B0 expect=0x11857B0 day1=1hit @0xFFA2D0 steam=1hit @0x1186C40
+PASS CUserDisplay::OnscnTimer [global_ref] current=1hit @0x10C61D6 expect=0x10C61D6 day1=1hit @0xF3E416 steam=1hit @0x10C7666
+PASS CTheScripts::ScriptSphereArray [global_ref] current=1hit @0x10DFE46 expect=0x10DFE46 day1=0hit steam=1hit @0x10E12D6
+PASS CRunningScript::Init [fn] current=1hit @0x10B2600 expect=0x10B2600 day1=1hit @0xF2A980 steam=1hit @0x10B3A90
+PASS CRunningScript::Process [fn] current=1hit @0x10B5210 expect=0x10B5210 day1=1hit @0xF2D620 steam=1hit @0x10B66A0
+SKIP CRunningScript::ProcessOneCommand [inlined]
+PASS CPlayerPed::CanPlayerStartMission [fn] current=1hit @0x124D2C0 expect=0x124D2C0 day1=1hit @0x10C9630 steam=1hit @0x124E750
+PASS CPedScriptedTaskRecord::GetVacantSlot [fn] current=1hit @0x124C290 expect=0x124C290 day1=1hit @0x10C8680 steam=1hit @0x124D720
+PASS CPedScriptedTaskRecordData::Flush [fn] current=1hit @0x124C100 expect=0x124C100 day1=1hit @0x10C8550 steam=1hit @0x124D590
+PASS CPedScriptedTaskRecord::Process [fn] current=1hit @0x124C310 expect=0x124C310 day1=1hit @0x10C8700 steam=1hit @0x124D7A0
+PASS CPedScriptedTaskRecord::ms_scriptedTasks [global_ref] current=1hit @0x10BEF6E expect=0x10BEF6E day1=0hit steam=1hit @0x10C03FE
+PASS CTheScripts::ScriptCheckpointArray [global_ref] current=1hit @0x10B0E75 expect=0x10B0E75 day1=1hit @0xF2939F steam=1hit @0x10B2305
+PASS CTheScripts::MainScriptSize [global_ref] current=1hit @0x10B3034 expect=0x10B3034 day1=1hit @0xF2B3A4 steam=1hit @0x10B44C4
+PASS CTheScripts::OnAMissionFlag [global_ref] current=1hit @0x10B52A9 expect=0x10B52A9 day1=1hit @0xF2D6B9 steam=1hit @0x10B6739
+PASS CCutsceneMgr::ms_running [global_ref] current=1hit @0xFF7A21 expect=0xFF7A21 day1=0hit steam=1hit @0xFF8EB1
+PASS CCutsceneMgr::ms_cutsceneLoadStatus [global_ref] current=1hit @0xFF86F8 expect=0xFF86F8 day1=1hit @0xE75158 steam=1hit @0xFF9B88
+PASS CCutsceneMgr::ms_animLoaded [global_ref] current=1hit @0xFF6420 expect=0xFF6420 day1=0hit steam=1hit @0xFF78B0
+PASS CTheScripts::OpcodeHandlerTable [global_ref] current=1hit @0x10B5434 expect=0x10B5434 day1=1hit @0xF2D844 steam=1hit @0x10B68C4
+PASS CGame::ShutDownForRestart [fn] current=1hit @0x1145BC0 expect=0x1145BC0 day1=1hit @0xFBCF20 steam=1hit @0x1147050
+PASS CGenericGameStorage::SaveLoadSlot [fn] current=1hit @0x12C9550 expect=0x12C9550 day1=0hit steam=1hit @0x12CA9E0
+PASS CPlatformFeatures::Get [fn] current=1hit @0xAB50B0 expect=0xAB50B0 day1=1hit @0xA4FA40 steam=1hit @0xAB50B0
+PASS CMenuManager::RequestLoadSlot [fn] current=1hit @0x11BF9E0 expect=0x11BF9E0 day1=1hit @0x103B0D0 steam=1hit @0x11C0E70
+PASS CMenuManager::IsSlotValid [fn] current=1hit @0x12A2E40 expect=0x12A2E40 day1=1hit @0x111B1C0 steam=1hit @0x12A42D0
+PASS CMenuManager::DoSettingsBeforeStartingAGame [fn] current=1hit @0x11BF4C0 expect=0x11BF4C0 day1=1hit @0x103ABC0 steam=1hit @0x11C0950
+PASS CMenuManager::m_nSelectedSlot [global_ref] current=1hit @0x12C9576 expect=0x12C9576 day1=1hit @0x1146406 steam=1hit @0x12CAA06
+PASS TArray::ResizeGrow [fn] current=1hit @0xAE3130 expect=0xAE3130 day1=1hit @0xA76060 steam=1hit @0xAE3D70
+PASS CFont::SetColor [fn] current=1hit @0x1272850 expect=0x1272850 day1=1hit @0x10E83A0 steam=1hit @0x1273CE0
+PASS CFont::SetDropColor [fn] current=1hit @0x1272980 expect=0x1272980 day1=1hit @0x10E84D0 steam=1hit @0x1273E10
+PASS CFont::SetFontStyle [fn] current=1hit @0x12728B0 expect=0x12728B0 day1=1hit @0x10E8400 steam=1hit @0x1273D40
+PASS CFont::PrintString [fn] current=1hit @0x1271330 expect=0x1271330 day1=1hit @0x10E6E80 steam=1hit @0x12727C0
+PASS CFont::GetStringWidth [fn] current=1hit @0x1271FE0 expect=0x1271FE0 day1=1hit @0x10E7B30 steam=1hit @0x1273470
+PASS CFont::RenderFontBuffer [fn] current=1hit @0x1270760 expect=0x1270760 day1=0hit steam=1hit @0x1271BF0
+PASS CSprite2d::FillRectVertices [fn] current=1hit @0x1285350 expect=0x1285350 day1=1hit @0x10FABA0 steam=1hit @0x12867E0
+PASS CSprite2d::SubmitQuad [fn] current=1hit @0xADF0B0 expect=0xADF0B0 day1=1hit @0xA71DB0 steam=1hit @0xADFCF0
+PASS CSprite2d::DrawTexturedQuad [fn] current=1hit @0xC318D0 expect=0xC318D0 day1=1hit @0xB90AF0 steam=1hit @0xC32DC0
+PASS CWeaponIcon::GetTextureName [fn] current=1hit @0x11E6870 expect=0x11E6870 day1=1hit @0x105FFA0 steam=1hit @0x11E7D00
+PASS CFont::State [global_ref] current=1hit @0x1272868 expect=0x1272868 day1=1hit @0x10E83B8 steam=1hit @0x1273CF8
+PASS CSprite2d::QuadVertices [global_ref] current=1hit @0x1285367 expect=0x1285367 day1=1hit @0x10FABB7 steam=1hit @0x12867F7
+PASS CSprite2d::CurrentSprite [global_ref] current=1hit @0xADF0D0 expect=0xADF0D0 day1=1hit @0xA71DD0 steam=1hit @0xADFD10
+PASS RsGlobal::VirtualScreenWidth [global_ref] current=1hit @0x12CF94E expect=0x12CF94E day1=1hit @0x114B49E steam=1hit @0x12D0DDE
+PASS FMemory::Free [fn] current=1hit @0x1937480 expect=0x1937480 day1=1hit @0x17B6A40 steam=1hit @0x19388C0
+SKIP FrontEndMenuManager.m_bMenuActive / gGameState [missing]
+SKIP RsGlobal.ps->window / D3D9 device [missing]
+SKIP CDebug::DebugDisplayTextBuffer draw point (0x53EBE4/0x53E86C) [missing]
+SKIP CPad::NewKeyState / OldKeyState [missing]
+SKIP CCutsceneMgr skip decline (Esc) [missing]
+SKIP CMessages / help box [missing]
+PASS CVehicle::SetCreatedBy [fn] current=1hit @0x13DB2D0 expect=0x13DB2D0 day1=1hit @0x124C4B0 steam=1hit @0x13DC760
+PASS CTheScripts::MissionCleanUp [global_ref] current=1hit @0x10AFFDE expect=0x10AFFDE day1=1hit @0xF2853E steam=1hit @0x10B146E
+PASS CEntity::GetColModel [fn] current=1hit @0x1131470 expect=0x1131470 day1=0hit steam=1hit @0x1132900
+PASS CAutomobile::Fix [fn] current=1hit @0x138BCC0 expect=0x138BCC0 day1=1hit @0x11FE690 steam=1hit @0x138D150
+PASS CAutomobile::SetupDamageAfterLoad [fn] current=1hit @0x138C1A0 expect=0x138C1A0 day1=0hit steam=1hit @0x138D630
+PASS CCarCtrl::SteerAICarWithPhysics [fn] current=1hit @0x10607E0 expect=0x10607E0 day1=0hit steam=1hit @0x1061C70
+PASS CAEVehicleAudioEntity::GetHornState [fn] current=1hit @0x1029670 expect=0x1029670 day1=0hit steam=1hit @0x102AB00
+PASS CTaskSimpleGangDriveBy::ProcessPed [fn] current=1hit @0x12EDB00 expect=0x12EDB00 day1=1hit @0x1162720 steam=1hit @0x12EEF90
+PASS CVehicle::SetTowLink [fn] current=1hit @0x138FEB0 expect=0x138FEB0 day1=1hit @0x1202980 steam=1hit @0x1391340
+PASS CAEVehicleAudioEntity::Service [fn] current=1hit @0x101EA00 expect=0x101EA00 day1=0hit steam=1hit @0x101FE90
+PASS CAEVehicleAudioEntity::PlayHorn [fn] current=1hit @0x1029820 expect=0x1029820 day1=0hit steam=1hit @0x102ACB0
+PASS CVehicle::GetSpecialColModel [fn] current=1hit @0x13D29F0 expect=0x13D29F0 day1=0hit steam=1hit @0x13D3E80
+PASS CVehicle::SpecialHydraulicWheels0 [global_ref] current=1hit @0x1381DC9 expect=0x1381DC9 day1=0hit steam=1hit @0x1383259
+PASS CSkidmarks::RegisterOne [fn] current=1hit @0x127C520 expect=0x127C520 day1=0hit steam=1hit @0x127D9B0
+PASS CClock::ms_nGameClockHours [global_ref] current=1hit @0x108B47F expect=0x108B47F day1=1hit @0xF0453F steam=1hit @0x108C90F
+PASS CClock::ms_nGameClockMinutes [global_ref] current=1hit @0x11458C0 expect=0x11458C0 day1=2hit steam=1hit @0x1146D50
+PASS CClock::ms_nGameDayOfWeek [global_ref] current=1hit @0x11458D6 expect=0x11458D6 day1=1hit @0xFBCC3E steam=1hit @0x1146D66
+PASS CClock::ms_nLastClockTick [global_ref] current=1hit @0x112B999 expect=0x112B999 day1=1hit @0xFA35C9 steam=1hit @0x112CE29
+PASS CClock::ms_nMillisecondsPerGameMinute [global_ref] current=1hit @0x114676C expect=0x114676C day1=0hit steam=1hit @0x1147BFC
+PASS CWeather::NewWeatherType [global_ref] current=1hit @0x1182A1D expect=0x1182A1D day1=0hit steam=1hit @0x1183EAD
+PASS CWeather::OldWeatherType [global_ref] current=1hit @0x1182A0F expect=0x1182A0F day1=0hit steam=1hit @0x1183E9F
+PASS CWeather::ForcedWeatherType [global_ref] current=1hit @0x1290466 expect=0x1290466 day1=1hit @0x11059DE steam=1hit @0x12918F6
+PASS CWeather::InterpolationValue [global_ref] current=1hit @0x1182A2B expect=0x1182A2B day1=0hit steam=1hit @0x1183EBB
+PASS CGameLogic::PassTime.SetGameClock.call [callsite] current=1hit @0x108B507 expect=0x108B507 day1=1hit @0xF045C7 steam=1hit @0x108C997
+PASS CGameLogic::PassTime.respawn1.call [callsite] current=1hit @0x108942C expect=0x108942C day1=1hit @0xF02717 steam=1hit @0x108A8BC
+PASS CGameLogic::PassTime.respawn2.call [callsite] current=1hit @0x108985C expect=0x108985C day1=1hit @0xF02B47 steam=1hit @0x108ACEC
+PASS CGameLogic::PassTime.respawn3.call [callsite] current=1hit @0x10CD0CB expect=0x10CD0CB day1=1hit @0xF45379 steam=1hit @0x10CE55B
+PASS CTheZones::ZoneInfoArray [global_ref] current=1hit @0x109171A expect=0x109171A day1=1hit @0xF0A83A steam=1hit @0x1092BAA
+PASS CTheZones::TotalNumberOfZoneInfos [global_ref] current=1hit @0x119496B expect=0x119496B day1=0hit steam=1hit @0x1195DFB
+PASS CGangWars::StartOffensiveGangWar.call [callsite] current=1hit @0x108D9DA expect=0x108D9DA day1=2hit steam=1hit @0x108EE6A
+PASS CGangWars::StartDefensiveGangWar.call [callsite] current=1hit @0x108D4D5 expect=0x108D4D5 day1=1hit @0xF06545 steam=1hit @0x108E965
+PASS CCheat::m_aCheatsActive [global_ref] current=1hit @0x1080090 expect=0x1080090 day1=0hit steam=1hit @0x1081520
+PASS CCheat::m_aCheatFuncs [global_ref] current=1hit @0x107FBF9 expect=0x107FBF9 day1=0hit steam=1hit @0x1081089
+PASS CPickups::aPickUps [global_ref] current=1hit @0x10A6FD9 expect=0x10A6FD9 day1=1hit @0xF1FA69 steam=1hit @0x10A8469
+PASS CPickup::Update [fn] current=1hit @0x10A4C80 expect=0x10A4C80 day1=0hit steam=1hit @0x10A6110
+PASS CPickups::GenerateNewOne [fn] current=1hit @0x10A46C0 expect=0x10A46C0 day1=0hit steam=1hit @0x10A5B50
+PASS CPickups::PictureTaken [fn] current=1hit @0x10A9770 expect=0x10A9770 day1=1hit @0xF21EF0 steam=1hit @0x10AAC00
+PASS CPickup::Remove [fn] current=1hit @0x10A6FD0 expect=0x10A6FD0 day1=1hit @0xF1FA60 steam=1hit @0x10A8460
+PASS CPickup::GetRidOfObjects [fn] current=1hit @0x10A70B0 expect=0x10A70B0 day1=1hit @0xF1FB40 steam=1hit @0x10A8540
+PASS CPickups::AddToCollectedPickupsArray [fn] current=1hit @0x10A96D0 expect=0x10A96D0 day1=0hit steam=1hit @0x10AAB60
+PASS CModelInfo::MI_HORSESHOE [global_ref] current=1hit @0x10CBE84 expect=0x10CBE84 day1=1hit @0xF44167 steam=1hit @0x10CD314
+PASS CModelInfo::MI_OYSTER [global_ref] current=1hit @0x10A9142 expect=0x10A9142 day1=1hit @0xF219ED steam=1hit @0x10AA5D2
+PASS CModelInfo::MI_BRIBE [global_ref] current=1hit @0x10A500C expect=0x10A500C day1=0hit steam=1hit @0x10A649C
+PASS CGarages::aGarages [global_ref] current=1hit @0x1094572 expect=0x1094572 day1=1hit @0xF0D502 steam=1hit @0x1095A02
+PASS CGarages::Update.call [callsite] current=1hit @0x109459A expect=0x109459A day1=0hit steam=1hit @0x1095A2A
+PASS CGarages::aCarsInSafeHouses [global_ref] current=1hit @0x109B0E5 expect=0x109B0E5 day1=1hit @0xF141B5 steam=1hit @0x109C575
+PASS CGarages::FindSafeHouseIndexForGarageType [fn] current=1hit @0x109B260 expect=0x109B260 day1=1hit @0xF14330 steam=1hit @0x109C6F0
+PASS CStoredCar::RestoreCar [fn] current=1hit @0x1099F20 expect=0x1099F20 day1=1hit @0xF13000 steam=1hit @0x109B3B0
+PASS CStoredCar::StoreCar [fn] current=1hit @0x1099C70 expect=0x1099C70 day1=1hit @0xF12D50 steam=1hit @0x109B100
+PASS CGarage::PositionStoredCars [fn] current=1hit @0x109A940 expect=0x109A940 day1=1hit @0xF13A10 steam=1hit @0x109BDD0
+PASS CGarage::Update.PositionStoredCars.call [callsite] current=1hit @0x1097928 expect=0x1097928 day1=1hit @0xF10A5D steam=1hit @0x1098DB8
+PASS CGarage::Update.StoreCars.call [callsite] current=1hit @0x1096DBA expect=0x1096DBA day1=1hit @0xF0FE50 steam=1hit @0x109824A
+PASS CGarages::CloseHideOutGaragesBeforeSave.StoreCars.call [callsite] current=1hit @0x109B119 expect=0x109B119 day1=1hit @0xF141E9 steam=1hit @0x109C5A9
+PASS CGarages::CloseHideOutGaragesBeforeSave [fn] current=1hit @0x109B0B0 expect=0x109B0B0 day1=1hit @0xF14180 steam=1hit @0x109C540
+PASS CAutomobile::PlaceOnRoadProperly [fn] current=1hit @0x1390280 expect=0x1390280 day1=1hit @0xF88BF0 steam=1hit @0x1391710
+PASS CBike::PlaceOnRoadProperly [fn] current=1hit @0x139F340 expect=0x139F340 day1=0hit steam=1hit @0x13A07D0
+PASS CTagManager::ms_tagDesc [global_ref] current=1hit @0x1102A9F expect=0x1102A9F day1=1hit @0xF7AB7F steam=1hit @0x1103F2F
+PASS CTagManager::ms_numTags [global_ref] current=1hit @0x1102A61 expect=0x1102A61 day1=1hit @0xF7AB41 steam=1hit @0x1103EF1
+PASS CTagManager::ms_numTagged [global_ref] current=1hit @0x1191A13 expect=0x1191A13 day1=1hit @0x10076C5 steam=1hit @0x1192EA3
+PASS CTagManager::SetAlpha [fn] current=1hit @0x1102AC0 expect=0x1102AC0 day1=1hit @0xF7ABA0 steam=1hit @0x1103F50
+PASS CFireManager::StartFire [fn] current=1hit @0x1141D70 expect=0x1141D70 day1=1hit @0xFB9430 steam=1hit @0x1143200
+PASS CFireManager::StartEntityFire [fn] current=1hit @0x1141F70 expect=0x1141F70 day1=1hit @0xFB9620 steam=1hit @0x1143400
+PASS CFire::Extinguish [fn] current=1hit @0x1143090 expect=0x1143090 day1=0hit steam=1hit @0x1144520
+PASS CFire::CreateFxSysForStrength [fn] current=1hit @0x1142E30 expect=0x1142E30 day1=0hit steam=1hit @0x11442C0
+PASS CFireManager::m_aFires [global_ref] current=1hit @0x106B8E5 expect=0x106B8E5 day1=1hit @0xEE5195 steam=1hit @0x106CD75
+PASS CExplosion::AddExplosion [fn] current=1hit @0x13E8210 expect=0x13E8210 day1=1hit @0x1259740 steam=1hit @0x13E96A0
+PASS CProjectileInfo::AddProjectile [fn] current=1hit @0x13E9960 expect=0x13E9960 day1=0hit steam=1hit @0x13EADF0
+PASS CProjectileInfo::ms_apProjectile [global_ref] current=1hit @0x119210C expect=0x119210C day1=1hit @0x1007DBC steam=1hit @0x119359C
+PASS CProjectileInfo::gaProjectileInfo [global_ref] current=1hit @0x13EA2B3 expect=0x13EA2B3 day1=0hit steam=1hit @0x13EB743
+PASS CVehicle::FireTruckControl [fn] current=1hit @0x128F7A0 expect=0x128F7A0 day1=1hit @0x1104D10 steam=1hit @0x1290C30
+PASS CTrain::CreateMissionTrain [fn] current=1hit @0x13C29E0 expect=0x13C29E0 day1=0hit steam=1hit @0x13C3E70
+PASS CTrain::bDisableRandomTrains [global_ref] current=1hit @0x10FA15E expect=0x10FA15E day1=1hit @0xF72322 steam=1hit @0x10FB5EE
+PASS CPools::ms_pDummyPool [global_ref] current=1hit @0x1131411 expect=0x1131411 day1=0hit steam=1hit @0x11328A1
+PASS CAEPedSpeechAudioEntity::AddSayEvent [fn] current=1hit @0x100C9E0 expect=0x100C9E0 day1=0hit steam=1hit @0x100DE70
+PASS CAEPedSpeechAudioEntity::LoadAndPlaySpeech [fn] current=1hit @0x100F430 expect=0x100F430 day1=0hit steam=1hit @0x10108C0
+PASS CAEPedSpeechAudioEntity::StopCurrentSpeech [fn] current=1hit @0x100E420 expect=0x100E420 day1=0hit steam=1hit @0x100F8B0
+PASS CAEPedSpeechAudioEntity::SetNextPlayTime [fn] current=1hit @0x100FC00 expect=0x100FC00 day1=1hit @0xE8BE90 steam=1hit @0x1011090
+PASS CAEPedSpeechAudioEntity::s_PedSpeechSlots [global_ref] current=1hit @0x100D1C2 expect=0x100D1C2 day1=0hit steam=1hit @0x100E652
+PASS CAEPedSpeechAudioEntity::s_NextSpeechSlot [global_ref] current=1hit @0x100FB36 expect=0x100FB36 day1=1hit @0xE8BDBF steam=1hit @0x1010FC6
+PASS CAEPedSpeechAudioEntity::s_bAllSpeechDisabled [global_ref] current=1hit @0x100CA25 expect=0x100CA25 day1=0hit steam=1hit @0x100DEB5
+PASS CEventHandler::RegisterKill [fn] current=1hit @0x11AA7D0 expect=0x11AA7D0 day1=0hit steam=1hit @0x11ABC60
+PASS CDarkel::RegisterKillByPlayer [fn] current=1hit @0x1083B10 expect=0x1083B10 day1=0hit steam=1hit @0x1084FA0
+PASS CTaskSimplePlayerOnFoot::PlayIdleAnimations [fn] current=1hit @0x13609F0 expect=0x13609F0 day1=1hit @0x11D3BA0 steam=1hit @0x1361E80
+PASS CAnimManager::ms_aAnimAssocGroups [global_ref] current=1hit @0xFF11F5 expect=0xFF11F5 day1=1hit @0xE6DDB5 steam=1hit @0xFF2685
+PASS CWaterCannons::aCannons [global_ref] current=1hit @0x12900E9 expect=0x12900E9 day1=0hit steam=1hit @0x1291579
+PASS CWeapon::GenerateDamageEvent [fn] current=1hit @0x13EFCC0 expect=0x13EFCC0 day1=2hit steam=1hit @0x13F1150
+PASS CVehicle::InflictDamage [fn] current=1hit @0x13C8220 expect=0x13C8220 day1=1hit @0x12390E0 steam=1hit @0x13C96B0
+PASS CPed::KillPedWithCar [fn] current=1hit @0x122AD40 expect=0x122AD40 day1=1hit @0x10A6690 steam=1hit @0x122C1D0
+PASS CCrime::ReportCrime [fn] current=1hit @0x112C260 expect=0x112C260 day1=0hit steam=1hit @0x112D6F0
+PASS CObject::SetIsStatic [fn] current=1hit @0x12139F0 expect=0x12139F0 day1=1hit @0x108EC50 steam=1hit @0x1214E80
+PASS CGlass::IsObjectGlass [fn] current=1hit @0x10B98E0 expect=0x10B98E0 day1=0hit steam=1hit @0x10BAD70
+PASS CGlass::WindowRespondsToCollision [fn] current=1hit @0x1274040 expect=0x1274040 day1=0hit steam=1hit @0x12754D0
+PASS CPhysical::AttachEntityToEntity [fn] current=1hit @0x1169A80 expect=0x1169A80 day1=1hit @0xFDEAF0 steam=1hit @0x116AF10
+PASS CAnimSkeleton::GetBoneMatrix [fn] current=1hit @0xFFB940 expect=0xFFB940 day1=0hit steam=1hit @0xFFCDD0
+PASS CModelInfo::MI_ROADWORKBARRIER1 [global_ref] current=1hit @0x1137D84 expect=0x1137D84 day1=1hit @0xFAF824 steam=1hit @0x1139214
+PASS CModelInfo::MI_ROADBLOCKFUCKEDCAR1 [global_ref] current=1hit @0x1137E05 expect=0x1137E05 day1=1hit @0xFAF8A5 steam=1hit @0x1139295
+SKIP CPed::m_pedSpeech [offset]
+SKIP CTrain fields [offset]
+SKIP CAnimGroup layout [offset]
+410/410 pass, 51 skipped

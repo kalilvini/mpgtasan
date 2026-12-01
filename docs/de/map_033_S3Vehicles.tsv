@@ -1,0 +1,10 @@
+name	kind	de_rva	sig	sig_off	notes
+CBike::VehicleDamage	fn	1395AD0	48 8B C4 53 57 48 81 EC B8 00 00 00 44	0	(CVehicle* this, float force [xmm1], int part, CEntity* by, CVector* at, CVector* dir, int weapon) 1.0 0x6B8EC0. CBike vtable 0x144322D20 slot 63. Conf H
+CAutomobile::VehicleDamage	fn	137C7C0	4C 8B DC 55 53 56 57 41 54 41 56 49 8D 6B	0	(CVehicle* this, float force [xmm1], int part, CEntity* by, CVector* at, CVector* dir, int weapon) 1.0 0x6A7650. CAutomobile vtable 0x144321A38 slot 63. Conf H
+CPlayerPed::SetWantedLevelNoDrop	fn	1254330	48 89 5C 24 08 57 48 83 EC 20 48 8B 99 F0 05	0	(CPlayerPed* this, int level) 1.0 0x609F30. Sets wanted level without dropping below current. Conf H
+AERadioTrackManager	global_ref	10129D6	48 8D 1D ?? ?? ?? ?? 48 6B C8 2C 8B 05	0	CAERadioTrackManager at 0x145062D60; 1.0 0x8CB6F8. Offsets: mode +0x68, stationsListed +0x6C, stationsListDown +0x70, menuRequest +0x78, scriptRequest +0x7C, requested +0x88, active +0xC4. global=5062D60. Conf H
+AudioEngine	global_ref	1012A28	48 8D 0D ?? ?? ?? ?? 0F 57 D2 BA 23 00 00 00 48 83 C4 20 5B E9	0	CAudioEngine at 0x1450633E8; 1.0 0xB6BC90. Target of ReportFrontendAudioEvent. global=50633E8. Conf H
+CAudioEngine::ReportFrontendAudioEvent	fn	1006270	4C 8B DC 55 53 41 54 49 8D AB F8 FE	0	(CAudioEngine* this, int event, float volume, float pitch) 1.0 0x506EA0. Conf H
+CAERadioTrackManager::StartRadio	fn	1012970	40 53 48 83 EC 20 0F B6 0D ?? ?? ?? ?? 80 FA 0E	0	(CAERadioTrackManager* this, int8 station, int8 bass, float bassGain) 1.0 0x4EB3C0. Conf H
+CAERadioTrackManager::CheckForStationRetune.call	callsite	1011F0B	E8 ?? ?? ?? ?? E9 ?? ?? ?? ?? 0F B6 15	0	Call to CheckForStationRetune in CAERadioTrackManager::Service (1.0 0x4EB9F4). Conf H
+CAEVehicleAudioEntity::PlayerCarSettings	global_ref	101EB37	48 89 2D ?? ?? ?? ?? F6 81 76 06 00 00 10	0	in CAEVehicleAudioEntity::Service (0x14101EB37, mov [rip+d],rbp after lea rbp,[rbx+0xBC]) stores &vAudio+0xBC (tVehicleAudioSettings*) in the global; 1.0 0xB6B99C; RadioType at +0x1B. global=51B29F8. Conf M

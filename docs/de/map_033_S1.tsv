@@ -1,0 +1,4 @@
+name	kind	de_rva	sig	sig_off	notes
+CEntryExitManager::ms_visibleEntityList	global_ref	1089141	4C 8D 05 ?? ?? ?? ?? 0F 1F 84 00 00 00 00 00 83 E8 01	0	CEntity*[32] (sub_141089130 RestoreAreaCodeForVisibleObjects: lea r8, ms_visibleEntityList); 1.0 0x96A738. global=51B4A30
+CEntryExitManager::ms_numVisibleEntities	global_ref	1089130	8B 05 ?? ?? ?? ?? 85 C0 74 ?? 0F B6 15 ?? ?? ?? ?? 4C 8D 05	0	i32 count (sub_141089130: mov eax, ms_numVisibleEntities); 1.0 0x96A7DC. global=572A250
+CEntryExitManager::ms_oldAreaCode	global_ref	108913A	0F B6 15 ?? ?? ?? ?? 4C 8D 05 ?? ?? ?? ?? 0F 1F 84	0	u8/i32 area code (sub_141089130: movzx edx, ms_oldAreaCode); 1.0 0x96A734. global=51B4A20

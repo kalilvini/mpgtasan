@@ -1,0 +1,26 @@
+# build output and the downloaded compiler
+/build/
+/dist/
+/toolchain/
+/compile_commands.json
+__pycache__/
+*.pyc
+
+# local data that is not part of the project: the game's own files and the reverse engineering notes
+/game_files/
+/re/
+probe/bin/
+probe/obj/
+probe/game_views/bin/
+probe/game_views/obj/
+*.o
+*.obj
+probe/ui/bin/
+probe/ui/obj/
+tools/e2e/out/*.coop.log
+tools/e2e/out/*_crash.log
+tools/e2e/out/*_run.txt
+tools/e2e/out/*.png
+out_tmp/
+/android/libs/
+/android/obj/

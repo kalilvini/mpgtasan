@@ -1,0 +1,3 @@
+name	kind	de_rva	sig	sig_off	notes
+CGame::Process	fn	1146380	4C 8B DC 55 41 55 49 8D 6B A1 48 81 EC E8 00 00 00	0	void(void) per-frame world tick (UpdatePads first, then streaming/cutscene/clock/weather/CBulletInfo::Update); caller Idle body sub_141150A90; same sig as VehDeformDE (re_out/vehdeform/DE_NATIVE_VEHICLE_RE.md l.371) + CONTEXT G3 probe hook. Conf H
+Render2dStuff	fn	11507E0	40 55 48 83 EC 20 E8 ?? ?? ?? ??	0	void(void) 2D phase of the Idle body sub_141150A90 (after CGame::Process): radar sub_1411B57D0, big messages, CMessages, RenderFontBuffer sub_141270760, CHud::Draw sub_1411CCC40 (docs/de/de_presentation.md s1). Coop OnRender runs after the original returns, so the HUD is already queued. Conf M (hook point chosen by FoundationCore; E2E counts calls)

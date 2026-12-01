@@ -1,0 +1,59 @@
+name: Bug or suggestion
+description: Report a bug or a game crash, or suggest an idea
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What happened
+      options:
+        - Bug
+        - Game crash
+        - Suggestion
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened and what you expected. For a suggestion, describe what you would like to see in the mod.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to reproduce
+      description: What you did before the problem. If it happens again, list the steps.
+      placeholder: |
+        1. The host started a server from a save.
+        2. The friend joined with the code.
+        3. The host stood in a mission marker, and the friend's screen froze.
+  - type: dropdown
+    id: who
+    attributes:
+      label: On whose PC
+      options:
+        - The host's
+        - The partner's
+        - Both
+  - type: input
+    id: version
+    attributes:
+      label: Mod version
+      description: It is shown at the top right of the F9 window.
+      placeholder: 0.1.0-de
+  - type: dropdown
+    id: game
+    attributes:
+      label: Game
+      options:
+        - Definitive Edition (Rockstar Games Launcher)
+        - Definitive Edition (Steam)
+        - Definitive Edition with other mods
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >-
+        Drop the file `coop\coop.log` from the game folder of the player who had the problem here. If the game
+        crashed, also add `coop\crash.log` and `coop\crash.dmp`; if you cannot connect, add the host's
+        `coop\server-data\server.log`.

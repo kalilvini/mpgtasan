@@ -1,0 +1,19 @@
+CWeapon_TakePhotograph_call: src/client/entities/player/Players.cpp src/client/features/mission-objects/Objects.cpp 
+CCutsceneMgr_ms_ueObjects: src/client/features/story/cutscene-partner/ScenePartner.cpp src/client/features/story/cutscene-partner/SceneSpot.cpp 
+CTheScripts_DrawSphere_PlaceMarkerSet_call: src/client/features/story/missions/Missions.cpp 
+CTheScripts_ClearArea_ClearExcitingStuffFromArea_call: src/client/features/story/missions/Missions.cpp 
+CRadar_DrawCoordBlip_IsPlayerOnAMission: src/client/features/story/missions/Missions.cpp 
+CRadar_Draw3dMarkers_IsPlayerOnAMission: src/client/features/story/missions/Missions.cpp 
+CPopulation_PopulateInterior_call: src/client/features/population/Population.cpp 
+CGangWars_m_fProvocation: src/client/features/zones/Zones.cpp 
+CGangWars_StartOffensiveGangWar_call: src/client/features/zones/Zones.cpp 
+CGangWars_StartDefensiveGangWar_call: src/client/features/zones/Zones.cpp 
+CGangWars_GangWarFightingGoingOn_crime_call: src/client/features/zones/Zones.cpp 
+CGameLogic_PassTime_respawn3_call: src/client/features/time-weather/World.cpp 
+CGameLogic_PassTime_respawn2_call: src/client/features/time-weather/World.cpp 
+CGameLogic_PassTime_respawn1_call: src/client/features/time-weather/World.cpp 
+CGameLogic_PassTime_SetGameClock_call: src/client/features/time-weather/World.cpp 
+CEventScriptCommand_vtable: src/client/features/mission-objects/Objects.cpp 
+CCutsceneMgr_ms_numUeObjects: src/client/features/story/cutscene-partner/ScenePartner.cpp src/client/features/story/cutscene-partner/SceneSpot.cpp 
+CCutsceneMgr_ms_finished: src/client/features/story/cutscene-partner/ScenePartner.cpp 
+CGangWars_GangRatingWithWhat: src/client/features/zones/Zones.cpp 

@@ -1,0 +1,128 @@
+== run 1 (group-0 snapshot/restore on): complete=True screenshot=yes (C:\Users\razor\AppData\Local\Temp\e2e_gates_g1.png) crash_dump=False
+PASS G1
+PASS G2
+PASS G3
+PASS G3A (synthetic walk)
+PASS G3M (recorded CJ input)
+PASS G4 (remote camera/aim swap)
+exe D:\GTA SA\GTA San Andreas - Definitive Edition\Gameface\Binaries\Win64\SanAndreas.exe size 89492464 sha256 ed7545ebd7d87bcdd4fba8c48b5ea2d3d256588b43675b12d2769aab997ac1f0
+G1 Players[1] before: 0000000000000000
+G1 ped1=000002B04E7884C0 inPool=1 actor(+0x20)=000002B0B17160A0 pedType=1 model=0 pos 400.98 2523.10 16.51 dist to CJ 3.00
+G2 restored group 0
+G1 RebuildPlayer survived=1
+G2 recheck after rebuild: same
+G3A begin: synthetic walk U/D=-128 for ped1, 4 s
+G3A ped1 moved 17.76 m, CJ moved 0.00 m
+G3A getter 141156520 rec 478 (nz 0) rep 478 (nz 0)
+G3A getter 141156640 rec 478 (nz 0) rep 478 (nz 478)
+G3A getter 141158be0 rec 239 (nz 0) rep 239 (nz 0)
+G3A getter 141158c50 rec 239 (nz 0) rep 239 (nz 0)
+G3A getter 141158d50 rec 239 (nz 0) rep 239 (nz 0)
+G3A getter 1411590b0 rec 239 (nz 0) rep 239 (nz 0)
+G3A getter 141159180 rec 956 (nz 0) rep 956 (nz 0)
+G3A getter 14115aaf0 rec 478 (nz 0) rep 478 (nz 0)
+G3A getter 14115ae40 rec 239 (nz 0) rep 239 (nz 0)
+G3A getter 14115b070 rec 478 (nz 0) rep 478 (nz 0)
+G3M_BEGIN: replaying CJ's recorded getters to ped1 for 9 s (harness: W 3 s, then RMB+LMB)
+G4 template (CJ aiming): active=0 cam mode=53 weaponMode=53 (raw 35000000 00000000 00000000) mouse3rd(+5A)=1 fov=81.0 front -0.21 -0.97 -0.11 src 398.9 2512.8 17.3 up -0.02 -0.10 0.99 aimCoors 397.8 2506.1 16.5
+G3M CJ moved 15.28 m shots 14; ped1 moved 13.21 m shots 14
+G3M getter 141156520 rec 1110 (nz 0) rep 1080 (nz 0)
+G3M getter 141156640 rec 1110 (nz 360) rep 1080 (nz 360)
+G3M getter 141158be0 rec 353 (nz 0) rep 216 (nz 0)
+G3M getter 141158c50 rec 353 (nz 0) rep 216 (nz 0)
+G3M getter 141158d50 rec 540 (nz 0) rep 540 (nz 0)
+G3M getter 1411590b0 rec 540 (nz 0) rep 540 (nz 186)
+G3M getter 141159180 rec 2160 (nz 0) rep 2160 (nz 744)
+G3M getter 14115aaf0 rec 909 (nz 150) rep 894 (nz 150)
+G3M getter 14115ae40 rec 540 (nz 0) rep 540 (nz 0)
+G3M getter 14115b070 rec 1267 (nz 558) rep 1404 (nz 558)
+G4 local orient(+0x160) -169.1 deg, remote orient 40.9 deg
+G4 begin: local cam heading 169.1 deg, ped1 synthetic aim heading -40.9 deg (150 deg off), ammo 1010, template=1
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 1010 shots-lines 3
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 1006 shots-lines 93
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 1004 shots-lines 183
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 1000 shots-lines 273
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 998 shots-lines 363
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 996 shots-lines 453
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 992 shots-lines 543
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 990 shots-lines 633
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 988 shots-lines 723
+G4 sample ped1 heading(matrix) -40.9 cur(+784) -40.9 aim(+788) -40.9 +780 0.0 deg ammo 984 shots-lines 813
+G4 ped1 heading error 0.0 deg, shot-line error 2.9 deg (900 Find3rd calls), rounds fired 28, local cam drift across ped1 processing max 0.000 deg, local cam drift over the window 0.00 deg
+G34 getter 141156520 rec 600 (nz 0) rep 600 (nz 0)
+G34 getter 141156640 rec 600 (nz 0) rep 600 (nz 0)
+G34 getter 141158be0 rec 300 (nz 0) rep 0 (nz 0)
+G34 getter 141158c50 rec 300 (nz 0) rep 0 (nz 0)
+G34 getter 141158d50 rec 300 (nz 0) rep 300 (nz 0)
+G34 getter 1411590b0 rec 300 (nz 0) rep 300 (nz 0)
+G34 getter 141159180 rec 1200 (nz 0) rep 1200 (nz 0)
+G34 getter 14115aaf0 rec 600 (nz 0) rep 300 (nz 300)
+G34 getter 14115ae40 rec 300 (nz 0) rep 300 (nz 0)
+G34 getter 14115b070 rec 600 (nz 0) rep 900 (nz 900)
+G2 final hash=50e17cad94455f2e active0=1
+G2 final recheck: same
+RESULT G1=PASS G2=PASS G3=PASS G3A=PASS G3M=PASS G4=PASS
+== run 2 (group-0 snapshot/restore on): complete=True screenshot=yes (C:\Users\razor\AppData\Local\Temp\e2e_gates_g1.png) crash_dump=False
+PASS G1
+PASS G2
+PASS G3
+PASS G3A (synthetic walk)
+PASS G3M (recorded CJ input)
+PASS G4 (remote camera/aim swap)
+exe D:\GTA SA\GTA San Andreas - Definitive Edition\Gameface\Binaries\Win64\SanAndreas.exe size 89492464 sha256 ed7545ebd7d87bcdd4fba8c48b5ea2d3d256588b43675b12d2769aab997ac1f0
+G1 Players[1] before: 0000000000000000
+G1 ped1=0000025B1C256390 inPool=1 actor(+0x20)=0000025BADDCDAD0 pedType=1 model=0 pos 400.98 2523.10 16.51 dist to CJ 3.00
+G2 restored group 0
+G1 RebuildPlayer survived=1
+G2 recheck after rebuild: same
+G3A begin: synthetic walk U/D=-128 for ped1, 4 s
+G3A ped1 moved 17.73 m, CJ moved 0.00 m
+G3A getter 141156520 rec 482 (nz 0) rep 482 (nz 0)
+G3A getter 141156640 rec 482 (nz 0) rep 482 (nz 482)
+G3A getter 141158be0 rec 241 (nz 0) rep 241 (nz 0)
+G3A getter 141158c50 rec 241 (nz 0) rep 241 (nz 0)
+G3A getter 141158d50 rec 241 (nz 0) rep 241 (nz 0)
+G3A getter 1411590b0 rec 241 (nz 0) rep 241 (nz 0)
+G3A getter 141159180 rec 964 (nz 0) rep 964 (nz 0)
+G3A getter 14115aaf0 rec 482 (nz 0) rep 482 (nz 0)
+G3A getter 14115ae40 rec 241 (nz 0) rep 241 (nz 0)
+G3A getter 14115b070 rec 482 (nz 0) rep 482 (nz 0)
+G3M_BEGIN: replaying CJ's recorded getters to ped1 for 9 s (harness: W 3 s, then RMB+LMB)
+G4 template (CJ aiming): active=0 cam mode=53 weaponMode=53 (raw 35000000 00000000 00000000) mouse3rd(+5A)=1 fov=81.0 front -0.33 -0.94 -0.10 src 397.3 2513.2 17.3 up -0.03 -0.10 0.99 aimCoors 395.4 2506.7 16.5
+G3M CJ moved 15.28 m shots 14; ped1 moved 13.21 m shots 14
+G3M getter 141156520 rec 1110 (nz 0) rep 1080 (nz 0)
+G3M getter 141156640 rec 1110 (nz 360) rep 1080 (nz 360)
+G3M getter 141158be0 rec 353 (nz 0) rep 231 (nz 0)
+G3M getter 141158c50 rec 353 (nz 0) rep 231 (nz 0)
+G3M getter 141158d50 rec 540 (nz 0) rep 540 (nz 0)
+G3M getter 1411590b0 rec 540 (nz 0) rep 540 (nz 186)
+G3M getter 141159180 rec 2160 (nz 0) rep 2160 (nz 744)
+G3M getter 14115aaf0 rec 909 (nz 150) rep 894 (nz 150)
+G3M getter 14115ae40 rec 540 (nz 0) rep 540 (nz 0)
+G3M getter 14115b070 rec 1267 (nz 558) rep 1389 (nz 558)
+G4 local orient(+0x160) -160.9 deg, remote orient 49.1 deg
+G4 begin: local cam heading 160.9 deg, ped1 synthetic aim heading -49.1 deg (150 deg off), ammo 1010, template=1
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 1010 shots-lines 3
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 1006 shots-lines 93
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 1004 shots-lines 183
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 1000 shots-lines 273
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 998 shots-lines 363
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 996 shots-lines 453
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 992 shots-lines 543
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 990 shots-lines 633
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 988 shots-lines 723
+G4 sample ped1 heading(matrix) -49.1 cur(+784) -49.1 aim(+788) -49.1 +780 0.0 deg ammo 984 shots-lines 813
+G4 ped1 heading error 0.0 deg, shot-line error 2.9 deg (900 Find3rd calls), rounds fired 28, local cam drift across ped1 processing max 0.000 deg, local cam drift over the window 0.00 deg
+G34 getter 141156520 rec 600 (nz 0) rep 600 (nz 0)
+G34 getter 141156640 rec 600 (nz 0) rep 600 (nz 0)
+G34 getter 141158be0 rec 300 (nz 0) rep 0 (nz 0)
+G34 getter 141158c50 rec 300 (nz 0) rep 0 (nz 0)
+G34 getter 141158d50 rec 300 (nz 0) rep 300 (nz 0)
+G34 getter 1411590b0 rec 300 (nz 0) rep 300 (nz 0)
+G34 getter 141159180 rec 1200 (nz 0) rep 1200 (nz 0)
+G34 getter 14115aaf0 rec 600 (nz 0) rep 300 (nz 300)
+G34 getter 14115ae40 rec 300 (nz 0) rep 300 (nz 0)
+G34 getter 14115b070 rec 600 (nz 0) rep 900 (nz 900)
+G2 final hash=bb2c69a59be57c11 active0=1
+G2 final recheck: same
+RESULT G1=PASS G2=PASS G3=PASS G3A=PASS G3M=PASS G4=PASS

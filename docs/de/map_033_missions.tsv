@@ -1,0 +1,3 @@
+name	kind	de_rva	sig	sig_off	notes
+CAudioEngine::IsMissionAudioSampleFinished	fn	1033B00	48 83 EC 28 80 FA 04 72 ??	0	(CAudioEngine* thisUnused, uint8 slot) -> bool: 1 if finished/not playing or slot >= 4; 1.0 0x5072C0. sub_141033B00 calls sub_14101B7C0 (tests slot playback). Conf H
+CRunningScript::m_DoneDeathArrest	offset	124	-	0	u8 script+0x124 (1.0 +0xD4): CRunningScript::Process 0x1410B5210 sets it to 1 (`*(a1+292)=1`) when it sends a mission through its failed part; same 0x50 shift as m_bIsMission 0x12C/1.0 0xDC and m_bDeathArrestEnabled 0x116/0xCC-ish. Used by Missions.cpp SharedLifeUpdate. In shared Process code of both builds [INFERENCE for Steam: same code, not opened in the Steam exe]. Conf M

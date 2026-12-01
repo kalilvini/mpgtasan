@@ -1,0 +1,24 @@
+CText_MissionName: src/client/features/story/cutscene-partner/ScenePartner.cpp src/client/features/story/missions/Missions.cpp 
+FName_NamePool: src/client/features/progress/Progress.cpp 
+FName_FromString: src/client/features/progress/Progress.cpp 
+CPad_AimAction: src/client/entities/player/Players.cpp 
+CMenuManager_DoSettingsBeforeStartingAGame: src/client/entities/session/SaveGame.cpp 
+Gameface_Singleton: src/client/entities/player/Players.cpp 
+CWeaponIcon_GetTextureName: src/client/shared/ui/renderer/Renderer.cpp 
+CSprite2d_SubmitQuad: src/client/shared/ui/renderer/Renderer.cpp 
+CSprite2d_QuadVertices: src/client/shared/ui/renderer/Renderer.cpp 
+CSprite2d_FillRectVertices: src/client/shared/ui/renderer/Renderer.cpp 
+CSprite2d_DrawTexturedQuad: src/client/shared/ui/renderer/Renderer.cpp 
+CSprite2d_CurrentSprite: src/client/shared/ui/renderer/Renderer.cpp 
+CPlatformFeatures_Get: src/client/entities/session/SaveGame.cpp 
+CPad_Pad0: src/client/features/story/missions/Missions.cpp 
+CPad_AimHeldTimer: src/client/entities/player/Players.cpp 
+CMenuManager_RequestLoadSlot: src/client/entities/session/SaveGame.cpp 
+CFont_State: src/client/shared/ui/renderer/Renderer.cpp 
+CClock_ms_nGameDayOfWeek: src/client/features/time-weather/World.cpp 
+CCheat_m_aCheatFuncs: src/client/features/cheats/Cheats.cpp 
+CCheat_ApplyCheat: src/client/features/cheats/Cheats.cpp 
+CCheat_AddToCheatString_call: src/client/features/cheats/Cheats.cpp 
+CPad_HidDevices: src/client/entities/player/Players.cpp 
+CPad_HidDeviceIndex: src/client/entities/player/Players.cpp 
+CControls_IsActionDown: src/client/entities/ped/Peds.cpp 

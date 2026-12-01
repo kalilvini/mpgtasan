@@ -1,0 +1,46 @@
+# Builds the x64 coop.asi and coop-server.exe on every push and pull request and keeps them as an artifact.
+# Releases are published by hand.
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache the compiler
+        uses: actions/cache@v4
+        with:
+          path: toolchain/llvm-mingw
+          key: llvm-mingw-20261006-ucrt-x86_64
+
+      - name: Get the compiler
+        shell: pwsh
+        run: ./tools/get-toolchain.ps1
+
+      - name: Check that every text of the game has its English one
+        run: python tools/i18n_check.py
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Build (x64)
+        run: python tools/build.py --arch x64
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SA-COOP-DE
+          path: |
+            build/release-x64/bin/coop.asi
+            build/release-x64/bin/coop-server.exe
